@@ -172,6 +172,10 @@
     -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
   .splash { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 70px 0; color: var(--muted); }
   .splash .logo { width: 96px; height: 96px; border-radius: 24px; box-shadow: var(--shadow); }
+  /* Loading screen: the whisking chef (animated WebP, embedded) */
+  .loader { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 64px 0; color: var(--brown); }
+  .loader .chef { width: 150px; height: 134px; background: url('loading-chef.webp') center / contain no-repeat; }
+  .loader b { font-size: 15px; font-weight: 600; letter-spacing: .6px; }
 </style>
 </head>
 <body>
@@ -179,7 +183,7 @@
   <div class="brand"><span class="logo" aria-hidden="true"></span><div><div class="title">มาจากรัก</div><div class="sub" id="hdrSub"></div></div></div>
   <button id="btnRefresh" type="button" aria-label="รีเฟรช"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>
 </header>
-<main id="view"><div class="splash"><span class="logo" aria-hidden="true"></span>กำลังโหลด...</div></main>
+<main id="view"><div class="loader" role="status"><span class="chef" aria-hidden="true"></span><b>Loading...</b></div></main>
 <nav id="nav">
   <button type="button" data-view="home" class="on"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h5v-6h4v6h5V9"/></svg>หน้าหลัก</button>
   <button type="button" data-view="orders"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>ออเดอร์</button>
@@ -366,7 +370,7 @@ function rateOf(term) { var r = S.rates && S.rates[term]; return r === undefined
 /* ---------- loading & navigation ---------- */
 var LAST_LOAD = 0, LOADING = false;
 function load(quiet) {
-  if (!quiet) $('view').innerHTML = '<div class="empty">กำลังโหลด...</div>';
+  if (!quiet) $('view').innerHTML = '<div class="loader" role="status"><span class="chef" aria-hidden="true"></span><b>Loading...</b></div>';
   LOADING = true;
   return call('getBootstrap').then(function (d) { S = d; LAST_LOAD = Date.now(); LOADING = false; resetCal(); render(); }).catch(function (e) {
     LOADING = false;
