@@ -1343,7 +1343,20 @@ function saveAdjust() {
 }
 
 if (pwaKey()) load(); else showConnect();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+if ('serviceWorker' in navigator) {
+  // New version published -> the new service worker takes over -> reload once to show it.
+  // Skipped while a form/popup is open (it shows on the next open instead).
+  var HAD_SW = !!navigator.serviceWorker.controller, RELOADED = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!HAD_SW || RELOADED || $('sheet').style.display === 'block') return;
+    RELOADED = true; location.reload();
+  });
+  navigator.serviceWorker.register('sw.js').then(function (reg) {
+    document.addEventListener('visibilitychange', function () {   // back from the background: look for a new version
+      if (document.visibilityState === 'visible') reg.update().catch(function () {});
+    });
+  }).catch(function () {});
+}
 </script>
 </body>
 </html>
