@@ -143,6 +143,7 @@
   .sum { background: var(--soft); border-radius: 12px; padding: 10px 12px; margin-top: 12px; }
   .sum .row { padding: 2px 0; }
   .warn { color: var(--warn); } .bad { color: var(--bad); } .ok { color: var(--ok); } .outc { color: var(--out); }
+  .muted.warn { color: var(--warn); }
   .overlay { position: fixed; inset: 0; background: rgba(25, 18, 13, .45); z-index: 10; display: none; }
   .sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain;
     background: var(--cream); border-radius: 22px 22px 0 0; z-index: 11; padding: 4px 16px calc(20px + env(safe-area-inset-bottom));
@@ -285,7 +286,7 @@ function thDate(s) {
 function dayOf(s) { return String(s || '').slice(0, 10); }
 function addDays(ymd, n) { var d = new Date(ymd + 'T00:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function badge(status) { return '<span class="badge ' + (STATUS_CLS[status] || '') + '">' + esc(STATUS_TH[status] || status) + '</span>'; }
-function stockBadge(st) { var c = st === 'OUT' ? 'b-out' : st === 'LOW' ? 'b-low' : 'b-ok'; var t = st === 'OUT' ? 'หมด' : st === 'LOW' ? 'ใกล้หมด' : 'พอใช้'; return '<span class="badge ' + c + '">' + t + '</span>'; }
+function stockBadge(st) { var c = st === 'OUT' || st === 'SHORT' ? 'b-out' : st === 'LOW' ? 'b-low' : 'b-ok'; var t = st === 'SHORT' ? 'ไม่พอ' : st === 'OUT' ? 'หมด' : st === 'LOW' ? 'ใกล้หมด' : 'พอใช้'; return '<span class="badge ' + c + '">' + t + '</span>'; }
 function opts(list, sel, placeholder) {
   var h = placeholder ? '<option value="">' + esc(placeholder) + '</option>' : '';
   (list || []).forEach(function (v) {
@@ -437,7 +438,7 @@ function viewHome() {
     waiting: open.filter(function (o) { return !locked(o); })
   };
   var soon = HOME.late.concat(HOME.today, HOME.tomorrow);
-  var low = S.ingredients.filter(function (i) { return i.status === 'LOW' || i.status === 'OUT'; });
+  var low = S.ingredients.filter(function (i) { return i.status === 'LOW' || i.status === 'OUT' || i.free < 0; });
   var m = (S.dash && S.dash.month) || {};
   var owed = open.filter(locked).reduce(function (a, o) { return a + Math.max(o.balance, 0); }, 0);
   var tile = function (key, label, cls) {
@@ -466,7 +467,8 @@ function viewHome() {
     '<div class="stat tap mini" onclick="showMarketingDetail()"><div class="muted">' + ic('megaphone') + ' การตลาด</div><div class="big">' + money(marketingTotals(m).all) + '</div></div></div>';
   h += '<div id="cal">' + calendarHtml() + '</div>';
   h += '<h2>วัตถุดิบใกล้หมด (' + low.length + ')</h2><div class="card">' + (low.length ? low.map(function (i) {
-    return '<div class="list-item row"><span>' + esc(i.name) + '<div class="muted">เหลือ ' + money(i.onHand) + ' ' + esc(i.unit) + ' · จุดสั่ง ' + money(i.reorder) + '</div></span>' + stockBadge(i.status) + '</div>';
+    return '<div class="list-item row"><span>' + esc(i.name) + '<div class="muted">เหลือ ' + money(i.onHand) + ' ' + esc(i.unit) + ' · จุดสั่ง ' + money(i.reorder) + '</div>' +
+      (i.free < 0 ? '<div class="muted warn">ออเดอร์ที่ล็อกคิวต้องใช้ ' + money(i.reserved) + ' · ซื้อเพิ่ม ' + money(Math.ceil(-i.free)) + ' ' + esc(i.unit) + '</div>' : '') + '</span>' + stockBadge(i.free < 0 ? 'SHORT' : i.status) + '</div>';
   }).join('') : '<div class="empty">พอใช้ทุกอย่าง</div>') + '</div>';
   return h;
 }
@@ -614,10 +616,12 @@ function viewOrders() {
 }
 function viewStock() {
   var order = { OUT: 0, LOW: 1, OK: 2 };
-  var list = S.ingredients.slice().sort(function (a, b) { return (order[a.status] || 2) - (order[b.status] || 2) || a.name.localeCompare(b.name); });
+  var rank = function (i) { return i.free < 0 ? -1 : (order[i.status] == null ? 2 : order[i.status]); };
+  var list = S.ingredients.slice().sort(function (a, b) { return rank(a) - rank(b) || a.name.localeCompare(b.name); });
   return '<div class="card">' + (list.length ? list.map(function (i) {
-    return '<div class="list-item"><div class="row"><b>' + esc(i.name) + '</b>' + stockBadge(i.status) + '</div>' +
+    return '<div class="list-item"><div class="row"><b>' + esc(i.name) + '</b>' + stockBadge(i.free < 0 ? 'SHORT' : i.status) + '</div>' +
       '<div class="row muted"><span>' + esc(i.id) + ' · เหลือ ' + money(i.onHand) + ' ' + esc(i.unit) + ' (จุดสั่ง ' + money(i.reorder) + ')</span><span>' + money(i.unitCost) + ' ฿/' + esc(i.unit) + '</span></div>' +
+      (i.reserved > 0 ? '<div class="muted' + (i.free < 0 ? ' warn' : '') + '">จองไว้ให้ออเดอร์ที่ล็อกคิว ' + money(i.reserved) + ' ' + esc(i.unit) + (i.free < 0 ? ' · ต้องซื้อเพิ่ม ' + money(Math.ceil(-i.free)) + ' ' + esc(i.unit) : ' · ว่าง ' + money(i.free)) + '</div>' : '') +
       (i.expiry ? '<div class="muted">หมดอายุ ' + thDate(i.expiry) + '</div>' : '') + '</div>';
   }).join('') : '<div class="empty">ยังไม่มีวัตถุดิบ เพิ่มได้ในแชท Menu & Recipes หรือตอนบันทึกซื้อของเข้า</div>') + '</div>' +
     '<div class="btns"><button class="btn" type="button" onclick="formStockIn()">' + ic('plus') + ' ซื้อของเข้า</button><button class="btn sec" type="button" onclick="formAdjust()">ปรับสต็อก / ของเสีย</button></div>';
@@ -810,19 +814,19 @@ function saveTracking() {
   store('mjr_last_courier', courier);
   busy(true);
   call('setTracking', TR.id, { courier: courier, trackingNo: no, url: url, markDelivered: $('trDone') ? $('trDone').checked : false }).then(function (res) {
-    busy(false); upsertOrder(res.order); render(); openOrder(TR.id); toast('บันทึกแล้ว กดคัดลอกข้อความส่งลูกค้าได้เลย', 3000);
+    busy(false); upsertOrder(res.order); render(); openOrder(TR.id); toast('บันทึกแล้ว กดคัดลอกข้อความส่งลูกค้าได้เลย', 3000); stockNotice(res);
   }).catch(fail);
 }
 
 /* ---------- actions on an order ---------- */
 function doConfirm(id, force) {
-  if (!force && !confirm('ยืนยันออเดอร์ ' + id + '?\nจะล็อกต้นทุน ตัดสต็อก และลงปฏิทิน')) return;
+  if (!force && !confirm('ยืนยันออเดอร์ ' + id + '?\nจะล็อกต้นทุน เช็กว่าของพอไหม และลงปฏิทิน\n(ตัดสต็อกตอนกด "กำลังทำ")')) return;
   busy(true);
   call('confirmOrder', id, !!force).then(function (res) {
     busy(false); upsertOrder(res.order);
-    var msg = 'ล็อกคิวแล้ว';
+    var sh = res.shortages || [];
+    var msg = sh.length ? 'ล็อกคิวแล้ว\n\n⚠ ต้องซื้อเพิ่มก่อนทำ:\n' + sh.map(shortLine).join('\n') : 'ล็อกคิวแล้ว ✓ วัตถุดิบพอ';
     if (res.warnings && res.warnings.length) msg += '\n\nหมายเหตุ:\n- ' + res.warnings.join('\n- ');
-    if (res.lowStock && res.lowStock.length) msg += '\n\nใกล้หมด: ' + res.lowStock.map(function (i) { return i.name; }).join(', ');
     alert(msg); load(true).then(function () { openOrder(id); });
   }).catch(function (e) {
     busy(false);
@@ -831,10 +835,22 @@ function doConfirm(id, force) {
     alert('ทำไม่สำเร็จ: ' + m);
   });
 }
+function shortLine(x) {
+  return '- ' + x.name + ' ขาด ' + money(Math.ceil(x.short)) + ' ' + x.unit + ' (ต้องใช้ ' + money(x.need) + ', ว่าง ' + money(Math.max(0, x.free)) + ')';
+}
+function stockNotice(res) {
+  if (res.ingredients) S.ingredients = res.ingredients;
+  var msg = [];
+  if (res.warnings && res.warnings.length) msg.push('- ' + res.warnings.join('\n- '));
+  if (res.lowStock && res.lowStock.length) msg.push('ใกล้หมด: ' + res.lowStock.map(function (i) { return i.name; }).join(', '));
+  if (msg.length) alert('ตัดสต็อกแล้ว\n\n' + msg.join('\n\n'));
+}
 function doStatus(id, status, force) {
+  var o = findOrder(id);
+  if (!force && o && o.status === 'Confirmed' && !confirm('เริ่มทำ ' + id + '?\nจะตัดวัตถุดิบตามสูตรออกจากสต็อก')) return;
   busy(true);
   call('setStatus', id, status, !!force).then(function (res) {
-    busy(false); upsertOrder(res.order); toast('เปลี่ยนเป็น ' + STATUS_TH[status]); render(); openOrder(id);
+    busy(false); upsertOrder(res.order); toast('เปลี่ยนเป็น ' + STATUS_TH[status]); render(); openOrder(id); stockNotice(res);
   }).catch(function (e) {
     busy(false);
     var m = e && e.message ? e.message : String(e);
