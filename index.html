@@ -289,6 +289,28 @@
   .od-pay2 .owe.late { background: var(--bad-bg); color: var(--bad); }
   .od-pay2 .owe.zero { background: var(--ok-bg); color: var(--ok); }
   .od-tip { color: var(--ok); margin-top: 8px; }
+  .pf-badge { display: inline-block; font-size: 11px; font-weight: 600; line-height: 1; padding: 4px 8px; border-radius: 999px; vertical-align: middle; }
+  .pf-badge.pos { background: var(--ok-bg); color: var(--ok); }
+  .pf-badge.neg { background: var(--bad-bg); color: var(--bad); }
+  .pf-badge.zero { background: #F0ECE8; color: var(--muted); }
+  .pf-v.pos { color: var(--ok); } .pf-v.neg { color: var(--bad); } .pf-v.zero { color: var(--muted); }
+  .fin-bot > div.outbox { background: var(--bad-bg); }
+  .fin-bot > div.outbox b { color: var(--bad); }
+  .fin-bot .pf-badge { margin-left: 4px; font-size: 10px; padding: 3px 6px; }
+  .cumh { background: #F8F0E7; border: 1px solid #DCC8B5; border-radius: 16px; padding: 14px; margin-bottom: 12px; cursor: pointer; }
+  .cumh .meta { font-size: 12px; color: var(--muted); }
+  .cumh .big { display: flex; align-items: center; gap: 8px; margin: 4px 0 2px; }
+  .cumh .big b { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cumh .big-l { font-size: 12px; color: var(--muted); }
+  .cumh .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin-top: 12px; border-top: 1px solid #E6D6C6; padding-top: 10px; }
+  .cumh .three div { min-width: 0; font-size: 12px; color: var(--muted); }
+  .cumh .three div + div { border-left: 1px solid #E6D6C6; padding-left: 10px; }
+  .cumh .three b { display: block; font-size: 15px; color: var(--text); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .cumh .three b.pf-v.pos { color: var(--ok); } .cumh .three b.pf-v.neg { color: var(--bad); } .cumh .three b.pf-v.zero { color: var(--muted); }
+  .sgrp { font-size: 12px; font-weight: 700; color: var(--muted); margin: 10px 0 0; letter-spacing: .2px; }
+  .sgrp:first-child { margin-top: 0; }
+  .pf-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0 4px; }
+  .pf-row b { font-size: 24px; font-variant-numeric: tabular-nums; }
   .cum-top { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 6px; }
   .cum-top div { background: var(--soft); border-radius: 12px; padding: 8px; font-size: 11px; color: var(--muted); min-width: 0; }
   .cum-top b { display: block; font-size: 17px; color: var(--text); font-variant-numeric: tabular-nums; margin-top: 2px; }
@@ -460,6 +482,9 @@ function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function money(n) { n = Number(n) || 0; return n.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
 function signed(n) { n = Number(n) || 0; return (n < 0 ? '−' : '+') + money(Math.abs(n)); }
+function profitCls(n) { n = Number(n) || 0; return n > 0 ? 'pos' : n < 0 ? 'neg' : 'zero'; }
+function profitTxt(n) { n = Number(n) || 0; return n === 0 ? '0' : signed(n); }
+function profitBadge(n) { var c = profitCls(n); return '<span class="pf-badge ' + c + '">' + (c === 'pos' ? 'มีกำไร' : c === 'neg' ? 'ขาดทุน' : 'เท่าทุน') + '</span>'; }
 function thYm(ym) { var m = String(ym || '').match(/^(\d{4})-(\d{2})/); return m ? TH_MONTHS[Number(m[2]) - 1] + ' ' + (Number(m[1]) + 543) : ''; }
 function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isNaN(n) ? 0 : n; }
 function thDate(s) {
@@ -647,10 +672,20 @@ function viewHome() {
     '<div onclick="showCashDetail()"><div class="fin-lab"><span class="ok">' + ic('check') + '</span>รับแล้ว</div><div class="fin-val ok">' + money(m.Actual_Cash_In) + '<small>฿</small></div></div>' +
     '<div onclick="ORDER_FILTER=\'owed\';go(\'orders\')"><div class="fin-lab"><span class="warn">' + ic('clock') + '</span>ค้างรับ</div><div class="fin-val warn">' + money(owed) + '<small>฿</small></div></div>' +
     '</div><div class="fin-bot">' +
-    '<div onclick="go(\'summary\')"><div class="fin-lab">' + ic('chart') + (num(m.Net_Profit) < 0 ? 'ขาดทุน' : 'กำไรสุทธิ') + '</div><b' + (num(m.Net_Profit) < 0 ? ' class="bad">' + signed(m.Net_Profit) : '>' + money(m.Net_Profit)) + '</b></div>' +
-    '<div onclick="showPurchaseDetail()"><div class="fin-lab">' + ic('cart') + 'ซื้อของเข้า</div><b>' + money(m.Ingredient_Purchases) + '</b></div>' +
-    '<div onclick="showMarketingDetail()"><div class="fin-lab">' + ic('megaphone') + 'การตลาด</div><b>' + money(marketingTotals(m).all) + '</b></div>' +
+    '<div onclick="go(\'summary\')"><div class="fin-lab">' + ic('chart') + 'กำไรสุทธิ</div><b class="pf-v ' + profitCls(m.Net_Profit) + '">' + profitTxt(m.Net_Profit) + '</b>' + profitBadge(m.Net_Profit) + '</div>' +
+    '<div class="outbox" onclick="showPurchaseDetail()"><div class="fin-lab">' + ic('cart') + 'ซื้อของเข้า</div><b>' + (num(m.Ingredient_Purchases) ? '−' : '') + money(m.Ingredient_Purchases) + '</b></div>' +
+    '<div class="outbox" onclick="showMarketingDetail()"><div class="fin-lab">' + ic('megaphone') + 'การตลาด</div><b>' + (marketingTotals(m).all ? '−' : '') + money(marketingTotals(m).all) + '</b></div>' +
     '</div></div>';
+  var cu = S.dash && S.dash.cum;
+  if (cu) {
+    var cpct = num(cu.Total_Sales) > 0 ? Math.round(num(cu.Net_Profit) / num(cu.Total_Sales) * 1000) / 10 : 0;
+    h += '<div class="sec-head"><h2>การเงินสะสม</h2><button class="sec-link" type="button" onclick="go(\'summary\')">ดูรายละเอียด ›</button></div>' +
+      '<div class="cumh" onclick="go(\'summary\')"><div class="meta">ตั้งแต่เปิดร้าน · ' + esc(thYm(cu.from)) + ' · ' + cu.months + ' เดือน</div>' +
+      '<div class="big"><b class="pf-v ' + profitCls(cu.Net_Profit) + '">' + profitTxt(cu.Net_Profit) + ' ฿</b>' + profitBadge(cu.Net_Profit) + '</div>' +
+      '<div class="big-l">กำไรสุทธิสะสม</div>' +
+      '<div class="three"><div>ยอดขายสะสม<b>' + money(cu.Total_Sales) + ' ฿</b></div><div>เงินเข้าจริงสะสม<b>' + money(cu.Actual_Cash_In) + ' ฿</b></div>' +
+      '<div>กำไรต่อยอดขาย<b class="pf-v ' + profitCls(cu.Net_Profit) + '">' + cpct + '%</b></div></div></div>';
+  }
   h += '<div style="height:10px"></div>' + (low.length ? '<div class="card low"><div class="low-head">' + ic('alert') + 'วัตถุดิบใกล้หมด ' + low.length + ' รายการ</div>' + low.map(function (i) {
     var buy = i.free < 0 ? Math.ceil(-i.free) : Math.max(Math.ceil(i.reorder - i.onHand), 0);
     return '<div class="low-row"><b>' + esc(i.name) + '</b>' + stockBadge(i.free < 0 ? 'SHORT' : i.status) +
@@ -976,24 +1011,28 @@ function marketingBlock(m) {
 function viewSummary() {
   var m = (S.dash && S.dash.month) || {}, tx = (S.dash && S.dash.tax) || {};
   var r = function (l, v, cls) { return '<div class="row list-item"><span>' + l + '</span><b class="' + (cls || '') + '">' + money(v) + ' ฿</b></div>'; };
-  var pr = function (l, v) { return num(v) < 0 ? '<div class="row list-item"><span>' + l + ' (ขาดทุน)</span><b class="bad">' + signed(v) + ' ฿</b></div>' : r(l, v, 'ok'); };
+  var pr = function (l, v) { return '<div class="pf-row"><span>' + l + ' ' + profitBadge(v) + '</span><b class="pf-v ' + profitCls(v) + '">' + profitTxt(v) + ' ฿</b></div>'; };
+  var ro = function (l, v, note) { return '<div class="row list-item"><span>' + l + (note ? ' <small class="muted">' + note + '</small>' : '') + '</span><b class="bad">' + (num(v) ? '−' : '') + money(v) + ' ฿</b></div>'; };
   var h = '<h2>เดือนนี้ ' + esc(thYm(m.Month) || m.Month || '') + '</h2><div class="card">' +
     r('ยอดขาย (ตามวันส่ง)', m.Total_Sales) + r('เงินเข้าจริง', m.Actual_Cash_In) + r('ยอดค้างเก็บของเดือนนี้', m.Pending_Balance_30, 'warn') +
     (num(m.Tips) > 0 ? r('ทิปจากลูกค้า (บวกในกำไร)', m.Tips, 'ok') : '') +
-    r('ต้นทุนสินค้าที่ขาย (COGS)', m.Total_Historical_COGS) + r('ค่าวัตถุดิบที่ซื้อ', m.Ingredient_Purchases) + r('ค่าใช้จ่ายอื่น (รวมการตลาด)', m.Other_Expenses) +
-    pr('กำไรสุทธิ', m.Net_Profit) + '</div>';
+    ro('ต้นทุนสินค้าที่ขาย (COGS)', m.Total_Historical_COGS) + ro('ค่าใช้จ่ายอื่น (รวมการตลาด)', m.Other_Expenses) +
+    pr('กำไรสุทธิ', m.Net_Profit) +
+    '<div class="row list-item"><span class="muted">ค่าวัตถุดิบที่ซื้อ <small>(เงินที่จ่ายซื้อของเข้า ไม่หักซ้ำในกำไร)</small></span><b class="muted">' + money(m.Ingredient_Purchases) + ' ฿</b></div></div>';
   var c = S.dash && S.dash.cum;
   if (c) {
     var pct = num(c.Total_Sales) > 0 ? Math.round(num(c.Net_Profit) / num(c.Total_Sales) * 100) : 0, loss = num(c.Net_Profit) < 0;
-    h += '<h2>สะสมตั้งแต่เปิดร้าน</h2><div class="card cum">' +
-      '<div class="cum-top"><div><span>ยอดขายสะสม</span><b>' + money(c.Total_Sales) + '</b></div>' +
-      '<div><span>ต้นทุน + ค่าใช้จ่าย</span><b class="outc">' + money(num(c.Total_Historical_COGS) + num(c.Other_Expenses)) + '</b></div>' +
-      '<div class="pf' + (loss ? ' loss' : '') + '"><span>' + (loss ? 'ขาดทุนสะสม' : 'กำไรสุทธิสะสม') + '</span><b>' + (loss ? signed(c.Net_Profit) : money(c.Net_Profit)) + '</b></div></div>' +
-      '<div class="muted" style="margin:2px 0 6px">' + esc(thYm(c.from)) + (c.to !== c.from ? ' – ' + esc(thYm(c.to)) : '') + ' · ' + c.months + ' เดือน' +
-        (num(c.Total_Sales) > 0 ? ' · ' + (loss ? 'ขาดทุน ' + Math.abs(pct) : 'กำไร ' + pct) + '% ของยอดขาย' : '') + '</div>' +
-      r('เงินเข้าจริงสะสม', c.Actual_Cash_In) + r('ต้นทุนสินค้าที่ขายสะสม (COGS)', c.Total_Historical_COGS) +
-      r('ค่าใช้จ่ายอื่นสะสม (รวมการตลาด)', c.Other_Expenses) + (num(c.Tips) > 0 ? r('ทิปสะสม', c.Tips, 'ok') : '') +
-      r('ค่าวัตถุดิบที่ซื้อสะสม', c.Ingredient_Purchases) + '</div>';
+    pct = num(c.Total_Sales) > 0 ? Math.round(num(c.Net_Profit) / num(c.Total_Sales) * 1000) / 10 : 0;
+    h += '<h2>สะสมตั้งแต่เปิดร้าน</h2><div class="muted" style="margin:-4px 0 8px">' + esc(thYm(c.from)) + (c.to !== c.from ? ' – ' + esc(thYm(c.to)) : '') + ' · ' + c.months + ' เดือน</div>' +
+      '<div class="card cumh" style="cursor:default">' +
+      '<div class="sgrp">ผลประกอบการ</div>' +
+      '<div class="big"><b class="pf-v ' + profitCls(c.Net_Profit) + '">' + profitTxt(c.Net_Profit) + ' ฿</b>' + profitBadge(c.Net_Profit) + '</div>' +
+      '<div class="big-l">กำไรสุทธิสะสม · ' + (num(c.Total_Sales) > 0 ? 'กำไรต่อยอดขาย <b class="pf-v ' + profitCls(c.Net_Profit) + '">' + pct + '%</b>' : '') + '</div></div>' +
+      '<div class="card"><div class="sgrp">รายได้</div>' +
+      r('ยอดขายสะสม', c.Total_Sales) + r('เงินเข้าจริงสะสม', c.Actual_Cash_In) + (num(c.Tips) > 0 ? r('ทิปสะสม', c.Tips, 'ok') : '') +
+      '<div class="sgrp" style="margin-top:14px">ต้นทุนและค่าใช้จ่าย</div>' +
+      ro('ต้นทุนสินค้าที่ขายสะสม (COGS)', c.Total_Historical_COGS) + ro('ค่าใช้จ่ายอื่นสะสม (รวมการตลาด)', c.Other_Expenses) +
+      '<div class="row list-item"><span class="muted">ค่าวัตถุดิบที่ซื้อสะสม <small>(ไม่หักซ้ำในกำไร)</small></span><b class="muted">' + money(c.Ingredient_Purchases) + ' ฿</b></div></div>';
   }
   h += marketingBlock(m);
   h += '<h2>ภาษี (ช่วยคำนวณเบื้องต้น)</h2><div class="card">' +
