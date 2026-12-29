@@ -451,7 +451,7 @@ function thDate(s) {
   if (!s) return '-';
   var m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}:\d{2}))?/);
   if (!m) return esc(s);
-  return Number(m[3]) + ' ' + TH_MONTHS[Number(m[2]) - 1] + (m[4] ? ' ' + m[4] : '');
+  return Number(m[3]) + ' ' + TH_MONTHS[Number(m[2]) - 1] + (m[4] && m[4] !== '00:00' ? ' ' + m[4] : '');
 }
 function dayOf(s) { return String(s || '').slice(0, 10); }
 function addDays(ymd, n) { var d = new Date(ymd + 'T00:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -610,16 +610,17 @@ function viewHome() {
   var low = S.ingredients.filter(function (i) { return i.status === 'LOW' || i.status === 'OUT' || i.free < 0; });
   var m = (S.dash && S.dash.month) || {};
   var owed = open.filter(locked).reduce(function (a, o) { return a + Math.max(o.balance, 0); }, 0);
+  HOME.tasks = homeTasks();
   var tile = function (key, label, cls) {
-    var n = HOME[key].length;
-    return '<div class="tile ' + (n ? cls : 'zero') + '" onclick="showOrderList(\'' + key + '\')"><div class="n">' + n + '</div><div class="l">' + label + '</div></div>';
+    var n = tasksOf(key).length;
+    if (key === 'ship' && HOME.late.length) cls = 'alert';
+    return '<div class="tile ' + (n ? cls : 'zero') + '" onclick="showTaskGroup(\'' + key + '\')"><div class="n">' + n + '</div><div class="l">' + label + '</div></div>';
   };
   var h = '<div class="hero" role="img" aria-label="มาจากรัก"></div>';
   if (!S.products.length) h += '<div class="card warn">ยังไม่มีสินค้าในระบบ ให้เพิ่มเมนูและสูตรในแชท Menu & Recipes ก่อนนะคะ</div>';
-  h += '<h2>' + thFullDate(t) + '</h2><div class="today-grid">' + tile('today', ic('truck') + 'ส่งวันนี้', 't-today') + tile('tomorrow', ic('calendar') + 'ส่งพรุ่งนี้', 't-tom') +
-    tile('waiting', ic('wallet') + 'รอมัดจำ', 'wait') + tile('late', ic('alert') + 'เลยกำหนด', 'alert') + '</div>';
+  h += '<h2>' + thFullDate(t) + '</h2><div class="today-grid">' + tile('ship', ic('truck') + 'ต้องส่ง', 't-today') + tile('waiting', ic('wallet') + 'รอมัดจำ', 'wait') +
+    tile('collect', ic('pay') + 'เก็บเงิน', 'wait') + tile('close', ic('check') + 'รอปิดงาน', 't-tom') + '</div>';
   h += '<button class="btn" type="button" onclick="formOrder()">' + ic('plus') + ' สร้างออเดอร์ใหม่</button>';
-  HOME.tasks = homeTasks();
   var tl = HOME.tasks;
   h += '<div class="sec-head"><h2>งานที่ต้องจัดการ (' + tl.length + ')</h2>' +
     (tl.length > 5 ? '<button class="sec-link" type="button" onclick="showTasks()">ดูทั้งหมด ›</button>' : '<button class="sec-link" type="button" onclick="go(\'orders\')">ออเดอร์ทั้งหมด ›</button>') + '</div>' +
@@ -676,6 +677,21 @@ function taskRow(t) {
     (track ? '<span class="badge b-track">รอเลขพัสดุ</span>' : badge(o.status)) + '</div>' +
     '<div class="muted">' + esc(o.id) + ' · ส่ง ' + thDate(o.delivery) + '</div></div>' +
     '<div class="task-amt">' + (track ? '<span class="addtrk">' + ic('truck') + 'ใส่เลข</span>' : money(o.total) + ' ฿' + (owe ? '<small>' + owe + '</small>' : '')) + '</div></div>';
+}
+var TILE_KINDS = { ship: ['late', 'today', 'tomorrow'], waiting: ['waiting'], collect: ['collect'], close: ['close'] };
+var TILE_TITLES = { ship: 'ต้องส่ง (เลยกำหนด / วันนี้ / พรุ่งนี้)', waiting: 'รอโอนมัดจำ', collect: 'ส่งแล้ว รอเก็บเงิน', close: 'ส่งแล้ว จ่ายครบ รอปิดงาน' };
+function tasksOf(key) {   // every order in that group, even if the task list shows it under a more urgent kind
+  var out = [], seen = {};
+  TILE_KINDS[key].forEach(function (k) {
+    var list = k === 'collect' || k === 'close' ? S.orders.filter(function (o) { return o.status === 'Delivered' && (k === 'collect') === (o.balance > 0); }) : (HOME[k] || []);
+    list.forEach(function (o) { if (!seen[o.id]) { seen[o.id] = 1; out.push({ o: o, kind: k }); } });
+  });
+  return out;
+}
+function showTaskGroup(key) {
+  var tl = tasksOf(key);
+  openSheet('<h2>' + TILE_TITLES[key] + ' (' + tl.length + ')</h2>' +
+    (tl.length ? '<div class="tasks">' + tl.map(taskRow).join('') + '</div>' : '<div class="card"><div class="empty">ไม่มี</div></div>'));
 }
 function showTasks() {
   var tl = HOME.tasks || [];
@@ -1036,7 +1052,7 @@ function openOrder(id) {
       esc(TYPE_TH[p.type] || p.type) + (PAY_METHOD_TH[p.method] ? ' · ' + PAY_METHOD_TH[p.method] : '') + '</div>' +
       (p.slip ? '<a href="' + esc(p.slip) + '" target="_blank">ดูสลิป</a>' : '') + '</div>';
   }).join('');
-  var late = active && dayOf(o.delivery) && dayOf(o.delivery) < S.today;
+  var late = active && o.status !== 'Delivered' && dayOf(o.delivery) && dayOf(o.delivery) < S.today;
   var owe = o.balance > 0 ? (late ? 'owe late' : 'owe') : 'owe zero';
   var more = [];
   if (active && o.balance > 0 && !(main && main[1].indexOf('formPayment') === 0)) more.push('<button class="btn sec" type="button" onclick="formPayment(' + q + ')">' + ic('pay') + ' รับเงิน</button>');
@@ -1063,7 +1079,8 @@ function openOrder(id) {
       (o.discount ? '<div class="od-row"><span>ส่วนลด</span><b>-' + money(o.discount) + '</b></div>' : '') +
       '<div class="od-total"><span>ยอดรวม</span><b>' + money(o.total) + ' ฿</b></div>' +
       '<div class="od-pay2"><div class="got">รับแล้ว<b>' + money(o.paid) + ' ฿</b></div>' +
-        '<div class="' + owe + '">' + 'ค้างชำระ' + (o.balance > 0 ? (late ? ' · เลยกำหนด' : '') : ' <span class="paid-ok">' + ic('check') + ' ครบแล้ว</span>') + '<b>' + money(o.balance) + ' ฿</b></div></div>' +
+        (o.status === 'Cancelled' ? '<div class="owe zero">ยกเลิกแล้ว<b>ไม่ต้องเก็บ</b></div></div>' :
+        '<div class="' + owe + '">' + 'ค้างชำระ' + (o.balance > 0 ? (late ? ' · เลยกำหนด' : '') : ' <span class="paid-ok">' + ic('check') + ' ครบแล้ว</span>') + '<b>' + money(o.balance) + ' ฿</b></div></div>') +
       '<div class="od-term">เงื่อนไข: ' + esc(o.term) + (o.deposit && o.deposit < o.total ? ' · มัดจำ ' + money(o.deposit) + ' ฿' : '') + '</div></div>' +
     (pays ? '<div class="od-card"><div class="od-h">' + ic('pay') + ' การชำระเงิน<span class="r">' + o.payments.length + ' ครั้ง</span></div>' + pays + '</div>' : '') +
     trackingBlock(o) +
