@@ -288,6 +288,11 @@
   .od-pay2 .owe { background: var(--warn-bg); color: var(--warn); }
   .od-pay2 .owe.late { background: var(--bad-bg); color: var(--bad); }
   .od-pay2 .owe.zero { background: var(--ok-bg); color: var(--ok); }
+  .od-tip { color: var(--ok); margin-top: 8px; }
+  .od-tip span { display: flex; align-items: center; gap: 6px; }
+  .od-tip svg { width: 16px; height: 16px; }
+  .py-over { background: var(--warn-bg); border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: 13px; }
+  .py-over .chips { margin-top: 8px; }
   .paid-ok { font-weight: 600; white-space: nowrap; } .paid-ok .ico { width: 13px; height: 13px; vertical-align: -2px; }
   .od-term { font-size: 12px; color: var(--muted); margin-top: 8px; }
   .od-tl { display: flex; gap: 10px; align-items: center; padding: 6px 0; }
@@ -406,7 +411,7 @@ var STATUS_CLS = {
   'Ready': 'b-ready', 'Delivered': 'b-deliv', 'Completed': 'b-done', 'Cancelled': 'b-cancel'
 };
 var NEXT_STATUS = { 'Confirmed': 'In Production', 'In Production': 'Ready', 'Ready': 'Delivered', 'Delivered': 'Completed' };
-var TYPE_TH = { 'Deposit': 'มัดจำ', 'Balance': 'ยอดที่เหลือ', 'Full': 'เต็มจำนวน', 'Refund': 'คืนเงิน' };
+var TYPE_TH = { 'Deposit': 'มัดจำ', 'Balance': 'ยอดที่เหลือ', 'Full': 'เต็มจำนวน', 'Refund': 'คืนเงิน', 'Tip': 'ทิป' };
 var REASON_TH = { 'ADJUST': 'ปรับยอด (นับจริง)', 'WASTE': 'ของเสีย / ทิ้ง', 'OPENING': 'สต็อกตั้งต้น', 'MARKETING': 'แจก / แถม (การตลาด)' };
 var EXP_CAT_TH = { 'Shipping': 'ค่าส่ง', 'Electricity': 'ค่าไฟ', 'Gas': 'ค่าแก๊ส', 'Equipment': 'อุปกรณ์', 'Packaging (non-recipe)': 'แพ็กเกจ (นอกสูตร)',
   'Marketing - Ads': 'การตลาด: โฆษณา', 'Marketing - Giveaway': 'การตลาด: แจก', 'Marketing - Freebie': 'การตลาด: แถม',
@@ -428,6 +433,7 @@ var ACT = {
   DEPOSIT:   { g: 'money', ic: 'wallet', label: 'มัดจำเข้า' },
   BALANCE:   { g: 'money', ic: 'wallet', label: 'เงินที่เหลือเข้า' },
   FULL:      { g: 'money', ic: 'wallet', label: 'รับเงินเต็มจำนวน' },
+  TIP:       { g: 'money', ic: 'gift', label: 'ทิปจากลูกค้า' },
   REFUND:    { g: 'out', ic: 'undo', label: 'คืนเงินลูกค้า' },
   PURCHASE:  { g: 'purchase', ic: 'cart', label: 'ซื้อของเข้า' },
   MARKETING: { g: 'mkt', ic: 'megaphone', label: 'การตลาด' },
@@ -959,6 +965,7 @@ function viewSummary() {
   var r = function (l, v, cls) { return '<div class="row list-item"><span>' + l + '</span><b class="' + (cls || '') + '">' + money(v) + ' ฿</b></div>'; };
   var h = '<h2>เดือนนี้ ' + esc(m.Month || '') + '</h2><div class="card">' +
     r('ยอดขาย (ตามวันส่ง)', m.Total_Sales) + r('เงินเข้าจริง', m.Actual_Cash_In) + r('ยอดค้างเก็บของเดือนนี้', m.Pending_Balance_30, 'warn') +
+    (num(m.Tips) > 0 ? r('ทิปจากลูกค้า (บวกในกำไร)', m.Tips, 'ok') : '') +
     r('ต้นทุนสินค้าที่ขาย (COGS)', m.Total_Historical_COGS) + r('ค่าวัตถุดิบที่ซื้อ', m.Ingredient_Purchases) + r('ค่าใช้จ่ายอื่น (รวมการตลาด)', m.Other_Expenses) +
     r('กำไรสุทธิ', m.Net_Profit, 'ok') + '</div>';
   h += marketingBlock(m);
@@ -1052,6 +1059,7 @@ function openOrder(id) {
       esc(TYPE_TH[p.type] || p.type) + (PAY_METHOD_TH[p.method] ? ' · ' + PAY_METHOD_TH[p.method] : '') + '</div>' +
       (p.slip ? '<a href="' + esc(p.slip) + '" target="_blank">ดูสลิป</a>' : '') + '</div>';
   }).join('');
+  var tips = o.payments.reduce(function (a, p) { return a + (p.type === 'Tip' ? p.amount : 0); }, 0);
   var late = active && o.status !== 'Delivered' && dayOf(o.delivery) && dayOf(o.delivery) < S.today;
   var owe = o.balance > 0 ? (late ? 'owe late' : 'owe') : 'owe zero';
   var more = [];
@@ -1060,6 +1068,7 @@ function openOrder(id) {
   if (active && o.status === 'Delivered' && o.balance > 0) more.push('<button class="btn sec" type="button" onclick="doStatus(' + q + ',\'Completed\')">' + ic('check') + ' ปิดงาน</button>');
   if (active) more.push('<button class="btn sec" type="button" onclick="formReschedule(' + q + ')">' + ic('calendar') + ' เลื่อนวันส่ง</button>');
   if (active) more.push('<button class="btn sec" type="button" onclick="formExpense(\'Marketing - Freebie\',' + q + ')">' + ic('gift') + ' แถมของ</button>');
+  if (o.status !== 'Cancelled' && o.balance <= 0) more.push('<button class="btn sec" type="button" onclick="formPayment(' + q + ',\'Tip\')">' + ic('wallet') + ' รับทิป</button>');
   more.push('<button class="btn sec" type="button" onclick="openInvoice(' + q + ')">' + ic('receipt') + ' ใบแจ้งหนี้</button>');
   more.push('<button class="btn sec" type="button" onclick="repeatOrder(' + q + ')">' + ic('repeat') + ' สั่งซ้ำ</button>');
   openSheet(
@@ -1081,6 +1090,7 @@ function openOrder(id) {
       '<div class="od-pay2"><div class="got">รับแล้ว<b>' + money(o.paid) + ' ฿</b></div>' +
         (o.status === 'Cancelled' ? '<div class="owe zero">ยกเลิกแล้ว<b>ไม่ต้องเก็บ</b></div></div>' :
         '<div class="' + owe + '">' + 'ค้างชำระ' + (o.balance > 0 ? (late ? ' · เลยกำหนด' : '') : ' <span class="paid-ok">' + ic('check') + ' ครบแล้ว</span>') + '<b>' + money(o.balance) + ' ฿</b></div></div>') +
+      (tips ? '<div class="od-row od-tip"><span>' + ic('gift') + ' ทิปจากลูกค้า (ไม่นับในยอดออเดอร์)</span><b>+' + money(tips) + ' ฿</b></div>' : '') +
       '<div class="od-term">เงื่อนไข: ' + esc(o.term) + (o.deposit && o.deposit < o.total ? ' · มัดจำ ' + money(o.deposit) + ' ฿' : '') + '</div></div>' +
     (pays ? '<div class="od-card"><div class="od-h">' + ic('pay') + ' การชำระเงิน<span class="r">' + o.payments.length + ' ครั้ง</span></div>' + pays + '</div>' : '') +
     trackingBlock(o) +
@@ -1732,15 +1742,20 @@ function saveOrder() {
 }
 
 /* ---------- payment ---------- */
-function formPayment(orderId) {
+var PY = { over: 'tip', want: '' };
+function formPayment(orderId, want) {
   var open = S.orders.filter(function (o) { return o.status !== 'Cancelled' && o.status !== 'Completed' && o.balance > 0; });
+  var me = orderId && findOrder(orderId);
+  if (me && me.status !== 'Cancelled' && open.indexOf(me) === -1) open.unshift(me);
   if (!open.length) { alert('ไม่มีออเดอร์ที่ค้างชำระ'); return; }
+  PY = { over: 'tip', want: want || '' };
   openSheet('<h2>รับเงินลูกค้า</h2>' +
     '<label>ออเดอร์</label><select id="pyOrder" onchange="onPayOrder()">' + opts(open.map(function (o) {
-      return { value: o.id, label: o.customer + ' · ' + o.id + ' · ค้าง ' + money(o.balance) };
+      return { value: o.id, label: o.customer + ' · ' + o.id + (o.balance > 0 ? ' · ค้าง ' + money(o.balance) : ' · จ่ายครบแล้ว') };
     }), orderId || open[0].id) + '</select>' +
-    '<div class="grid2"><div><label>ประเภท</label><select id="pyType" onchange="onPayType()">' + opts(['Deposit', 'Balance', 'Full'].map(function (t) { return { value: t, label: TYPE_TH[t] }; })) + '</select></div>' +
-    '<div><label>จำนวนเงิน (บาท)</label><input type="number" inputmode="decimal" id="pyAmt"></div></div>' +
+    '<div class="grid2"><div><label>ประเภท</label><select id="pyType" onchange="onPayType()">' + opts(['Deposit', 'Balance', 'Full', 'Tip'].map(function (t) { return { value: t, label: TYPE_TH[t] }; })) + '</select></div>' +
+    '<div><label>ยอดที่ลูกค้าโอนมา (บาท)</label><input type="number" inputmode="decimal" id="pyAmt" oninput="onPayAmt()"></div></div>' +
+    '<div id="pyOver"></div>' +
     '<div class="grid2"><div><label>วันที่โอน</label><input type="date" id="pyDate" value="' + esc(S.today) + '"></div>' +
     '<div><label>ช่องทาง</label><select id="pyMethod">' + opts(S.lists.Pay_Method, 'Transfer') + '</select></div></div>' +
     '<label>รูปสลิป (ถ้ามี)</label><input type="file" id="pySlip" accept="image/*">' +
@@ -1750,22 +1765,41 @@ function formPayment(orderId) {
 }
 function onPayOrder() {
   var o = findOrder($('pyOrder').value), r = rateOf(o.term);
-  var type = r >= 1 || r === 0 ? 'Full' : (o.paid <= 0 ? 'Deposit' : 'Balance');
+  var type = o.balance <= 0 || PY.want === 'Tip' ? 'Tip' : r >= 1 || r === 0 ? 'Full' : (o.paid <= 0 ? 'Deposit' : 'Balance');
   $('pyType').value = type; onPayType();
 }
 function onPayType() {
   var o = findOrder($('pyOrder').value), t = $('pyType').value;
-  var amt = t === 'Deposit' ? Math.max(o.deposit - o.paid, 0) : o.balance;
-  $('pyAmt').value = amt > 0 ? amt : o.balance;
+  var amt = t === 'Tip' ? 0 : t === 'Deposit' ? Math.max(o.deposit - o.paid, 0) : o.balance;
+  $('pyAmt').value = amt > 0 ? amt : t === 'Tip' || o.balance <= 0 ? '' : o.balance;
+  onPayAmt();
+}
+function payOver() {
+  var o = findOrder($('pyOrder').value), amt = num($('pyAmt').value);
+  if (!o || $('pyType').value === 'Tip' || !(o.balance > 0) || !(amt > o.balance)) return 0;
+  return Math.round((amt - o.balance) * 100) / 100;
+}
+function onPayAmt() {
+  var x = payOver(), box = $('pyOver'); if (!box) return;
+  if (!x) { box.innerHTML = ''; return; }
+  var o = findOrder($('pyOrder').value);
+  box.innerHTML = '<div class="py-over">โอนเกินยอดค้าง <b>' + money(x) + ' ฿</b> ส่วนที่เกินคือ' +
+    '<div class="chips"><button type="button" class="chip' + (PY.over === 'tip' ? ' on' : '') + '" onclick="PY.over=\'tip\';onPayAmt()">ทิป</button>' +
+    '<button type="button" class="chip' + (PY.over === 'refund' ? ' on' : '') + '" onclick="PY.over=\'refund\';onPayAmt()">ต้องคืนลูกค้า</button></div>' +
+    '<div class="muted" style="margin-top:6px">' + (PY.over === 'tip' ?
+      'บันทึกเป็น ' + esc(TYPE_TH[$('pyType').value]) + ' ' + money(o.balance) + ' ฿ + ทิป ' + money(x) + ' ฿ (สลิปเดียวกัน) ทิปไม่นับในยอดออเดอร์ แต่บวกในกำไร' :
+      'บันทึกเต็มจำนวน ออเดอร์จะขึ้นว่าต้องคืน ' + money(x) + ' ฿ คืนแล้วบันทึก "คืนเงิน"') + '</div></div>';
 }
 function savePayment() {
   var amt = num($('pyAmt').value);
   if (!(amt > 0)) { alert('กรุณาใส่จำนวนเงิน'); return; }
+  var tip = PY.over === 'tip' ? payOver() : 0, ptype = $('pyType').value;
+  if (tip) amt = Math.round((amt - tip) * 100) / 100;
   busy(true);
   readImage($('pySlip').files[0]).then(function (img) {
-    return call('recordPayment', { orderId: $('pyOrder').value, date: $('pyDate').value, type: $('pyType').value, amount: amt, method: $('pyMethod').value, note: $('pyNote').value, slip: img });
+    return call('recordPayment', { orderId: $('pyOrder').value, date: $('pyDate').value, type: $('pyType').value, amount: amt, tip: tip, method: $('pyMethod').value, note: $('pyNote').value, slip: img });
   }).then(function (res) {
-    busy(false); upsertOrder(res.order); toast('บันทึกเงินเข้าแล้ว');
+    busy(false); upsertOrder(res.order); toast(tip ? 'บันทึกเงินเข้า + ทิป ' + money(tip) + ' ฿ แล้ว' : ptype === 'Tip' ? 'บันทึกทิปแล้ว' : 'บันทึกเงินเข้าแล้ว');
     if (res.canConfirm && confirm('ได้รับมัดจำแล้ว ยืนยันออเดอร์และล็อกคิวเลยไหม?')) { doConfirm(res.order.id, true); return; }
     load(true).then(function () { openOrder(res.order.id); });
   }).catch(fail);
