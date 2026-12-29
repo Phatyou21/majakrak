@@ -782,6 +782,19 @@ function invNums(o) {
   return { sub: o.itemsTotal, disc: o.discount, ship: shipCost, shipDisc: shipDisc, total: o.total, paid: o.paid, balance: o.balance,
     depositDue: r > 0 && r < 1 && o.paid < o.deposit ? o.deposit - o.paid : 0, rate: r };
 }
+/* Freebies linked to the order, as invoice lines. A freebie's description reads "<product> x<qty>, ... · <note>". */
+function invGifts(o) {
+  var out = [];
+  (o.freebies || []).forEach(function (g) {
+    var found = false;
+    String(g.desc).split(' · ')[0].split(', ').forEach(function (p) {
+      var m = p.match(/^(.+) x(\d+(?:\.\d+)?)$/);
+      if (m) { out.push({ name: 'ของแถม: ' + m[1], qty: Number(m[2]), free: true }); found = true; }
+    });
+    if (!found && g.desc) out.push({ name: 'ของแถม: ' + g.desc, qty: 1, free: true });
+  });
+  return out;
+}
 function drawInvoice(o, info, logo, qr) {
   var n = invNums(o), withDisc = n.disc > 0 || n.shipDisc > 0;
   var W = 794, PADX = 64, R = W - PADX;
@@ -789,7 +802,7 @@ function drawInvoice(o, info, logo, qr) {
   var font = function (ctx, w, px) { ctx.font = w + ' ' + px + 'px ' + INV_FONT; };
   // items, wrapped to the name column
   var c1 = 666 * 0.42 - 10;
-  var rows = (o.items || []).map(function (i) {
+  var rows = (o.items || []).concat(invGifts(o)).map(function (i) {
     font(meas, 500, 18); var name = invWrap(meas, i.name, c1, 2);
     font(meas, 400, 14); var det = i.details ? invWrap(meas, i.details, c1, 2) : [];
     return { i: i, name: name, det: det, h: 22 + name.length * 27 + det.length * 20 };
@@ -850,9 +863,9 @@ function drawInvoice(o, info, logo, qr) {
     var cy = y + 11 + 13.5;
     r.name.forEach(function (l, k) { text(l, PADX, cy + k * 27, 500, 18); });
     r.det.forEach(function (l, k) { text(l, PADX, y + 11 + r.name.length * 27 + 10 + k * 20, 400, 14); });
-    text(invMoney(r.i.unitPrice), x2, cy, 400, 18, 'right');
+    text(r.i.free ? '-' : invMoney(r.i.unitPrice), x2, cy, 400, 18, 'right');
     text(String(r.i.qty), x3, cy, 400, 18, 'center');
-    text(invMoney(r.i.lineTotal), x4, cy, 400, 18, 'right');
+    text(r.i.free ? 'ฟรี' : invMoney(r.i.lineTotal), x4, cy, r.i.free ? 700 : 400, 18, 'right');
     y += r.h;
   });
   dashed(yLine2);
