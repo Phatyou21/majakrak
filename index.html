@@ -93,6 +93,96 @@
   .cal-day.sel .cal-more { color: #fff; }
   .cal-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--muted); margin-top: 10px; }
   .cal-legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .osearch { display: flex; gap: 8px; margin: 2px 0 10px; }
+  .sbox { flex: 1; position: relative; }
+  .sbox .icon { position: absolute; left: 12px; top: 50%; margin-top: -9px; width: 18px; height: 18px; color: var(--muted); }
+  .sbox input { width: 100%; height: 44px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; background: #fff;
+    padding: 0 36px 0 38px; font: inherit; font-size: 16px; color: var(--text); box-shadow: var(--shadow); }
+  .sbox input:focus { outline: none; border-color: var(--caramel); }
+  .sbox .sclear { position: absolute; right: 4px; top: 4px; width: 36px; height: 36px; border: none; background: none; color: var(--muted); font-size: 18px; cursor: pointer; }
+  .fbtn { height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--brown); font: inherit;
+    font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; box-shadow: var(--shadow); white-space: nowrap; }
+  .fbtn.on { border-color: var(--brown); background: #FFF6EC; }
+  .fbtn .icon { width: 18px; height: 18px; }
+  .otiles .tile.on { border-color: var(--brown); box-shadow: inset 0 0 0 1px var(--brown); background: #FFF8F0; }
+  .otiles .tile .l { font-size: 12px; }
+  .og-head { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--brown); margin: 16px 4px 6px; }
+  .og-head .icon { width: 16px; height: 16px; }
+  .og-head .muted { font-weight: 500; font-size: 12.5px; }
+  .og-head.late { color: var(--bad); }
+  .og-head.today { color: var(--out); }
+  .ch { width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex: none;
+    font-size: 12px; font-weight: 700; color: var(--brown); }
+  .ch svg { width: 20px; height: 20px; }
+  .ch-fb { background: #1877F2; } .ch-ig { background: linear-gradient(45deg, #F58529, #DD2A7B 55%, #8134AF); }
+  .ch-line { background: #06C755; } .ch-tt { background: #111; } .ch-walk { background: #F5EDE4; } .ch-phone { background: #E3F1EC; }
+  .ch-other { background: var(--soft); }
+  .orow.done .task-main b, .orow.done .task-amt { color: var(--muted); }
+  .fsec { font-size: 13px; font-weight: 700; color: var(--muted); margin: 12px 2px 6px; }
+  .fsec:first-of-type { margin-top: 0; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 20px 4px 8px; }
+  .sec-head h2 { margin: 0; }
+  .sec-link { background: none; border: none; padding: 6px 0 6px 8px; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--brown); cursor: pointer; white-space: nowrap; }
+  .tile .l { display: flex; align-items: center; justify-content: center; gap: 3px; font-size: 12.5px; color: var(--text); }
+  .tile .l .icon { width: 15px; height: 15px; flex: none; }
+  .tile.t-today .icon { color: var(--brown-2); } .tile.t-tom .icon { color: var(--caramel); }
+  .tile.wait .icon { color: var(--ok); } .tile.alert .icon { color: var(--bad); } .tile.zero .icon { color: #c9bdb2; }
+  .tasks { display: flex; flex-direction: column; gap: 6px; }
+  .task { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 8px 12px; box-shadow: var(--shadow); cursor: pointer; min-height: 52px; }
+  .task:active { background: var(--soft); }
+  .task.late { border-color: #f3c4c4; }
+  .task-main { flex: 1; min-width: 0; }
+  .task-main b { font-size: 14.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .task-l1 { display: flex; align-items: center; gap: 0; margin-bottom: 1px; }
+  .task-l1 .badge { margin-left: auto; padding: 2px 8px; font-size: 11px; }
+  .task-l1 .tflag { margin-right: 6px; white-space: nowrap; }
+  .task-main .muted { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tflag { font-size: 11.5px; font-weight: 700; margin-left: 6px; }
+  .tflag.late { color: var(--bad); } .tflag.today { color: var(--out); } .tflag.tom { color: var(--brown-2); }
+  .task-amt { border-left: 1px solid var(--line); padding-left: 10px; min-width: 66px; text-align: right; font-weight: 700; font-size: 14.5px;
+    font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .task-amt small { display: block; font-size: 11.5px; font-weight: 600; color: var(--warn); }
+  .task-amt .addtrk { display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; color: var(--blue); }
+  .task-amt .addtrk .icon { width: 15px; height: 15px; }
+  .badge.b-track { background: var(--blue-bg); color: var(--blue); }
+  .fin { padding: 0; overflow: hidden; }
+  .fin-top { display: grid; grid-template-columns: 1.25fr 1fr 1fr; align-items: stretch; }
+  .fin-top > div { padding: 12px 10px; cursor: pointer; min-width: 0; }
+  .fin-top > div + div { border-left: 1px solid var(--line); }
+  .fin-top > div:active, .fin-bot > div:active { background: var(--soft); }
+  .fin-big { font-size: 27px; font-weight: 700; color: var(--brown); line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fin-big small, .fin-val small { font-size: 13px; font-weight: 600; margin-left: 2px; }
+  .fin-lab { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+  .fin-lab .icon { width: 17px; height: 17px; flex: none; }
+  .fin-val { font-size: 17px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; margin-top: 2px; }
+  .fin-bot { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--line); background: #FDFAF6; }
+  .fin-bot > div { padding: 8px 10px; cursor: pointer; min-width: 0; }
+  .fin-bot > div + div { border-left: 1px solid var(--line); }
+  .fin-bot .fin-lab { font-size: 11.5px; } .fin-bot .fin-lab .icon { width: 14px; height: 14px; }
+  .fin-bot b { font-size: 14.5px; font-variant-numeric: tabular-nums; }
+  #cal .cal-head { margin: 20px 0 8px; }
+  #cal .cal-head h2 { font-size: 16px; }
+  #cal .cal-nav { width: 34px; height: 34px; border-radius: 10px; }
+  #cal .card { padding: 10px 10px 8px; }
+  #cal .cal-grid { gap: 4px; }
+  #cal .cal-dow { font-size: 11px; padding: 0 0 2px; }
+  #cal .cal-day { min-height: 36px; border-radius: 9px; border-color: #F1E8DE; padding: 4px 1px 2px; font-size: 13.5px; }
+  #cal .cal-day.today { border: 2px solid var(--caramel); padding: 3px 0 1px; }
+  #cal .cal-day.sel { background: var(--brown); border-color: var(--brown); }
+  #cal .cal-dots { margin-top: 2px; gap: 2px; }
+  #cal .cal-dot { width: 5px; height: 5px; }
+  #cal .cal-legend { gap: 2px 9px; font-size: 10.5px; margin-top: 8px; }
+  .low { border-color: #f3c4c4; padding: 10px 12px 4px; }
+  .low.okc { border-color: var(--line); padding: 10px 12px; }
+  .low-head { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14.5px; color: var(--bad); margin-bottom: 2px; }
+  .low.okc .low-head { color: var(--ok); margin: 0; }
+  .low-head .icon { width: 18px; height: 18px; }
+  .low-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+  .low-head + .low-row { border-top: none; }
+  .low-row b { font-size: 14px; }
+  .low-row .muted { font-size: 12.5px; grid-column: 1; }
+  .low-row .badge { grid-row: 1 / span 2; grid-column: 2; }
   .act { display: flex; gap: 10px; align-items: flex-start; }
   .act-body { flex: 1; min-width: 0; }
   .act-ic { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 17px; }
@@ -161,6 +251,64 @@
     padding: 10px 16px; border-radius: 20px; font-size: 14px; z-index: 20; display: none; max-width: 90%; text-align: center; }
   #loading { position: fixed; inset: 0; background: rgba(251,246,240,.7); z-index: 30; display: none; align-items: center; justify-content: center; font-size: 16px; color: var(--brown); }
   .msgbox { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 14px; }
+  .msgbox { overflow-wrap: anywhere; word-break: break-word; }
+  .od-head { display: flex; align-items: center; gap: 10px; margin: 8px 48px 0 0; }
+  .od-head .ch { flex: none; }
+  .od-name { font-size: 18px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+  .od-sub { font-size: 12.5px; color: var(--muted); }
+  .steps { display: flex; margin: 14px 2px 4px; }
+  .step { flex: 1; text-align: center; font-size: 11px; color: #B3A79C; position: relative; }
+  .step i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #E3D9CF; margin: 0 auto 4px; position: relative; z-index: 1; }
+  .step::before { content: ''; position: absolute; top: 5px; left: -50%; right: 50%; height: 2px; background: #E3D9CF; }
+  .step:first-child::before { display: none; }
+  .step.done { color: var(--ok); } .step.done i, .step.done::before { background: var(--ok); }
+  .step.now { color: var(--brown); font-weight: 600; } .step.now i { background: var(--brown); box-shadow: 0 0 0 4px #EADBCB; }
+  .step.now::before { background: var(--ok); }
+  .od-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-top: 12px; }
+  .od-h { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--brown); margin-bottom: 6px; }
+  .od-h .ico { width: 18px; height: 18px; }
+  .od-h .r { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--muted); }
+  .od-when { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .od-when b { font-size: 17px; }
+  .od-line { display: flex; gap: 6px; align-items: flex-start; font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+  .od-line .ico { width: 16px; height: 16px; flex: none; margin-top: 2px; }
+  .od-row { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 14.5px; }
+  .od-row b { font-variant-numeric: tabular-nums; }
+  .od-row .muted { font-size: 12px; }
+  .od-gifts { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 6px; }
+  .od-gifts .od-row { font-size: 13.5px; color: var(--muted); }
+  .od-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); margin-top: 6px; padding-top: 8px; }
+  .od-total b { font-size: 24px; font-weight: 700; color: var(--brown); }
+  .od-pay2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .od-pay2 div { border-radius: 12px; padding: 8px 10px; font-size: 12px; }
+  .od-pay2 b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .od-pay2 .got { background: var(--ok-bg); color: var(--ok); }
+  .od-pay2 .owe { background: var(--warn-bg); color: var(--warn); }
+  .od-pay2 .owe.late { background: var(--bad-bg); color: var(--bad); }
+  .od-pay2 .owe.zero { background: var(--ok-bg); color: var(--ok); }
+  .paid-ok { font-weight: 600; white-space: nowrap; } .paid-ok .ico { width: 13px; height: 13px; vertical-align: -2px; }
+  .od-term { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .od-tl { display: flex; gap: 10px; align-items: center; padding: 6px 0; }
+  .od-tl .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); flex: none; }
+  .od-tl .m { flex: 1; min-width: 0; font-size: 13px; color: var(--muted); }
+  .od-tl .m b { display: block; color: var(--text); font-size: 14.5px; }
+  .od-tl a { font-size: 13px; color: var(--brown); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; text-decoration: none; white-space: nowrap; }
+  .od-fee { display: flex; gap: 6px; margin-top: 8px; }
+  .od-fee div { flex: 1; background: var(--soft); border-radius: 10px; padding: 6px 8px; font-size: 11.5px; color: var(--muted); text-align: center; }
+  .od-fee b { display: block; font-size: 15px; color: var(--text); }
+  .od-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13.5px; color: var(--blue); text-decoration: none; }
+  .od-link .ico { width: 16px; height: 16px; }
+  .od-msg { margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .od-msg .msgbox { margin-top: 4px; font-size: 13px; max-height: 5.4em; overflow: hidden; color: var(--text); background: #FCFAF7; }
+  .od-private { background: var(--soft); border: 1px dashed #D9CBBE; border-radius: 16px; padding: 10px 14px; margin-top: 12px; }
+  .od-private .od-h { color: var(--muted); font-size: 13.5px; }
+  .od-private .od-pay2 { margin-top: 2px; }
+  .od-private .od-pay2 div { background: #fff; color: var(--muted); }
+  .od-private .od-pay2 b { color: var(--text); font-size: 16px; }
+  .od-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .od-acts .btn { margin: 0; min-height: 46px; font-size: 14.5px; padding: 8px; }
+  .od-cancel { display: block; margin: 14px auto 4px; background: none; border: none; color: var(--bad); font-size: 14px; padding: 8px 16px; font-family: inherit; }
+  .sticky-bar.od-bar .btn { padding: 0 20px; min-height: 52px; font-size: 16px; }
   table.mini { width: 100%; border-collapse: collapse; font-size: 13px; }
   table.mini td, table.mini th { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: left; }
   table.mini td.n, table.mini th.n { text-align: right; font-variant-numeric: tabular-nums; }
@@ -181,7 +329,7 @@
 </head>
 <body>
 <header>
-  <div class="brand"><span class="logo" aria-hidden="true"></span><div><div class="title">มาจากรัก</div><div class="sub" id="hdrSub"></div></div></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><div><div class="title">มาจากรัก</div><div class="sub" id="hdrSub">ระบบจัดการหลังบ้าน</div></div></div>
   <button id="btnRefresh" type="button" aria-label="รีเฟรช"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>
 </header>
 <main id="view"><div class="loader" role="status"><span class="chef" aria-hidden="true"></span><b>Loading...</b></div></main>
@@ -221,6 +369,26 @@ function showConnect(msg) {
 }
 /* ---------- state & helpers ---------- */
 var ICONS = {"home": "<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9v12h5v-6h4v6h5V9\"/>", "orders": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V3h6v1M9 10h6M9 14h6M9 18h3\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "box": "<path d=\"M3 7.5 12 3l9 4.5-9 4.5z\"/><path d=\"M3 7.5v9L12 21l9-4.5v-9M12 12v9\"/>", "chart": "<path d=\"M3 21h18M6 17v-5M11 17V7M16 17v-8M21 17V4\" transform=\"translate(-1 0)\"/>", "refresh": "<path d=\"M20 12a8 8 0 1 1-2.3-5.7\"/><path d=\"M20 4v5h-5\"/>", "cake": "<path d=\"M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7\"/><path d=\"M5 16.5c2.3 1.5 4.7 1.5 7 0s4.7-1.5 7 0M12 12V8\"/><path d=\"M12 5.8c.9-.8.9-1.8 0-2.8-.9 1-.9 2 0 2.8z\"/>", "truck": "<path d=\"M2 6h12v10H2zM14 10h4l3 3.5V16h-7\"/><circle cx=\"6.5\" cy=\"18\" r=\"2\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/>", "wallet": "<rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M6 9.5v5M18 9.5v5\"/>", "cart": "<path d=\"M3 4h2l2.4 11h10.8l2-8H6.3\"/><circle cx=\"9.5\" cy=\"19.5\" r=\"1.5\"/><circle cx=\"17\" cy=\"19.5\" r=\"1.5\"/>", "megaphone": "<path d=\"M3 10v4h3l8 5V5L6 10z\"/><path d=\"M17.5 9a4.5 4.5 0 0 1 0 6\"/>", "receipt": "<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6M9 16h3\"/>", "trash": "<path d=\"M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14\"/>", "undo": "<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h11a5 5 0 0 1 0 10h-3\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>", "gift": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M5 12v9h14v-9M12 8v13\"/><path d=\"M12 8C10 4 6.5 4 6.5 6.5S10 8 12 8zm0 0c2-4 5.5-4 5.5-1.5S14 8 12 8z\"/>", "repeat": "<path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11V9a3 3 0 0 1 3-3h15\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v2a3 3 0 0 1-3 3H3\"/>", "x": "<path d=\"M6 6l12 12M18 6 6 18\"/>", "xcircle": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15 9-6 6M9 9l6 6\"/>", "arrow": "<path d=\"M5 12h14M13 6l6 6-6 6\"/>", "left": "<path d=\"m15 6-6 6 6 6\"/>", "right": "<path d=\"m9 6 6 6-6 6\"/>", "scale": "<path d=\"M12 3v18M7 21h10M5 7h14\"/><path d=\"M5 7 2.5 13a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z\"/>", "copy": "<rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2\"/>", "camera": "<path d=\"M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>", "alert": "<path d=\"M12 3 2 20h20z\"/><path d=\"M12 10v4M12 17v.5\"/>", "pay": "<rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2\"/><path d=\"M2.5 10h19M6 15h4\"/>"};
+ICONS.check = '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9"/>';
+ICONS.clock = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/>';
+ICONS.search = '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>';
+ICONS.filter = '<path d="M4 6h16M7 12h10M10 18h4"/>';
+var CH_SVG = {
+  FB: '<path fill="#fff" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.6-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21z"/>',
+  IG: '<g fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.8"/></g><circle cx="16.9" cy="7.1" r="1.2" fill="#fff"/>',
+  LINE: '<path fill="#fff" d="M12 4C7 4 3 7.2 3 11.2c0 3.6 3.2 6.6 7.5 7.1.3.1.7.2.8.5.1.2.1.6 0 .9l-.1.8c0 .2-.2.9.8.5s5.4-3.2 7.4-5.4C20.8 14.1 21 12.7 21 11.2 21 7.2 17 4 12 4z"/><g fill="#06C755"><rect x="7" y="9" width="1.3" height="4.2"/><rect x="7" y="12" width="2.8" height="1.2"/><rect x="10.6" y="9" width="1.3" height="4.2"/><path d="M12.9 9h1.2l1.9 2.6V9h1.2v4.2H16l-1.9-2.6v2.6h-1.2z"/></g>',
+  TikTok: '<path fill="#25F4EE" d="M10.3 10.4v-1a7 7 0 0 0-1-.1 5.4 5.4 0 0 0-3 9.9 5.4 5.4 0 0 1 4-8.8z"/><path fill="#FE2C55" d="M15.2 4.6h-1.3v10.5a2.5 2.5 0 0 1-4.3 1.6 2.5 2.5 0 0 0 4.8-1v-11z"/><path fill="#fff" d="M17.4 8.3a4 4 0 0 1-2.2-3.7h-2.3v10.9a2.5 2.5 0 1 1-2.6-2.5V10.6a5 5 0 1 0 4.9 5V10a6.3 6.3 0 0 0 3.7 1.2V8.9a4 4 0 0 1-1.5-.6z"/>',
+  'Walk-in': '<g fill="none" stroke="#6B4226" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M10 20v-4.5h4V20"/></g>',
+  Phone: '<path fill="none" stroke="#2C7A63" stroke-width="1.9" stroke-linejoin="round" d="M6.6 3.8h2.6l1.5 4-1.9 1.3a11 11 0 0 0 6.1 6.1l1.3-1.9 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 6a2 2 0 0 1 2-2.2z"/>'
+};
+var CH_CLS = { FB: 'fb', IG: 'ig', LINE: 'line', TikTok: 'tt', 'Walk-in': 'walk', Phone: 'phone' };
+var CH_TH = { 'Walk-in': 'หน้าร้าน', Phone: 'โทร' };
+function chIcon(ch) {
+  var k = CH_CLS[ch];
+  return '<span class="ch ch-' + (k || 'other') + '" title="' + esc(ch || '') + '">' + (k ? '<svg viewBox="0 0 24 24">' + CH_SVG[ch] + '</svg>' : esc(String(ch || '?').slice(0, 2))) + '</span>';
+}
+ICONS.link = '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>';
+ICONS.note = '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>';
 function ic(name) { return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>'; }
 
 var S = null;               // data from getBootstrap()
@@ -409,7 +577,6 @@ function thFullDate(ymd) {
 }
 function render() {
   if (!S) return;
-  $('hdrSub').textContent = thFullDate(S.today);
   var f = { home: viewHome, orders: viewOrders, stock: viewStock, summary: viewSummary }[VIEW] || viewHome;
   $('view').innerHTML = f();
 }
@@ -447,29 +614,31 @@ function viewHome() {
   };
   var h = '<div class="hero" role="img" aria-label="มาจากรัก"></div>';
   if (!S.products.length) h += '<div class="card warn">ยังไม่มีสินค้าในระบบ ให้เพิ่มเมนูและสูตรในแชท Menu & Recipes ก่อนนะคะ</div>';
-  h += '<h2>วันนี้ต้องทำ</h2><div class="today-grid">' + tile('today', 'ส่งวันนี้', '') + tile('tomorrow', 'ส่งพรุ่งนี้', '') +
-    tile('waiting', 'รอมัดจำ', 'wait') + tile('late', 'เลยกำหนด', 'alert') + '</div>';
+  h += '<h2>' + thFullDate(t) + '</h2><div class="today-grid">' + tile('today', ic('truck') + 'ส่งวันนี้', 't-today') + tile('tomorrow', ic('calendar') + 'ส่งพรุ่งนี้', 't-tom') +
+    tile('waiting', ic('wallet') + 'รอมัดจำ', 'wait') + tile('late', ic('alert') + 'เลยกำหนด', 'alert') + '</div>';
   h += '<button class="btn" type="button" onclick="formOrder()">' + ic('plus') + ' สร้างออเดอร์ใหม่</button>';
-  h += '<h2>ต้องส่ง วันนี้–พรุ่งนี้ (' + soon.length + ')</h2><div class="card">' + (soon.length ? soon.map(orderCard).join('') : '<div class="empty">ไม่มีงานส่ง</div>') + '</div>';
-  if (HOME.waiting.length) h += '<h2>รอโอนมัดจำ (' + HOME.waiting.length + ')</h2><div class="card">' + HOME.waiting.map(orderCard).join('') + '</div>';
-  var noTrack = S.orders.filter(needsTracking);
-  if (noTrack.length) h += '<h2>ส่งแล้ว ยังไม่ใส่เลขพัสดุ (' + noTrack.length + ')</h2><div class="card">' + noTrack.map(function (o) {
-    return '<div class="list-item tap row" onclick="formTracking(\'' + esc(o.id) + '\')"><span><b>' + esc(o.customer) + '</b><div class="muted">' + esc(o.id) + ' · ส่ง ' + thDate(o.delivery) + '</div></span>' +
-      '<span class="chip">' + ic('truck') + ' ใส่เลข</span></div>';
-  }).join('') + '</div>';
-  h += '<h2>การเงินเดือนนี้</h2><div class="grid2">' +
-    '<div class="stat tap" onclick="showSalesDetail()"><div class="muted">ยอดขาย</div><div class="big">' + money(m.Total_Sales) + '</div></div>' +
-    '<div class="stat tap in" onclick="showCashDetail()"><div class="muted">เงินเข้าแล้ว</div><div class="big">' + money(m.Actual_Cash_In) + '</div></div>' +
-    '<div class="stat tap" onclick="ORDER_FILTER=\'owed\';go(\'orders\')"><div class="muted">ค้างเก็บ (ล็อกคิวแล้ว)</div><div class="big warn">' + money(owed) + '</div></div>' +
-    '<div class="stat tap" onclick="go(\'summary\')"><div class="muted">กำไรสุทธิ</div><div class="big">' + money(m.Net_Profit) + '</div></div></div>' +
-    '<div class="grid2 mini-row">' +
-    '<div class="stat tap mini" onclick="showPurchaseDetail()"><div class="muted">' + ic('cart') + ' ซื้อของเข้า</div><div class="big">' + money(m.Ingredient_Purchases) + '</div></div>' +
-    '<div class="stat tap mini" onclick="showMarketingDetail()"><div class="muted">' + ic('megaphone') + ' การตลาด</div><div class="big">' + money(marketingTotals(m).all) + '</div></div></div>';
+  HOME.tasks = homeTasks();
+  var tl = HOME.tasks;
+  h += '<div class="sec-head"><h2>งานที่ต้องจัดการ (' + tl.length + ')</h2>' +
+    (tl.length > 5 ? '<button class="sec-link" type="button" onclick="showTasks()">ดูทั้งหมด ›</button>' : '<button class="sec-link" type="button" onclick="go(\'orders\')">ออเดอร์ทั้งหมด ›</button>') + '</div>' +
+    (tl.length ? '<div class="tasks">' + tl.slice(0, 5).map(taskRow).join('') + '</div>' : '<div class="card"><div class="empty">ไม่มีงานค้าง</div></div>');
   h += '<div id="cal">' + calendarHtml() + '</div>';
-  h += '<h2>วัตถุดิบใกล้หมด (' + low.length + ')</h2><div class="card">' + (low.length ? low.map(function (i) {
-    return '<div class="list-item row"><span>' + esc(i.name) + '<div class="muted">เหลือ ' + money(i.onHand) + ' ' + esc(i.unit) + ' · จุดสั่ง ' + money(i.reorder) + '</div>' +
-      (i.free < 0 ? '<div class="muted warn">ออเดอร์ที่ล็อกคิวต้องใช้ ' + money(i.reserved) + ' · ซื้อเพิ่ม ' + money(Math.ceil(-i.free)) + ' ' + esc(i.unit) + '</div>' : '') + '</span>' + stockBadge(i.free < 0 ? 'SHORT' : i.status) + '</div>';
-  }).join('') : '<div class="empty">พอใช้ทุกอย่าง</div>') + '</div>';
+  h += '<div class="sec-head"><h2>การเงินเดือนนี้</h2><button class="sec-link" type="button" onclick="go(\'summary\')">ดูรายละเอียด ›</button></div>' +
+    '<div class="card fin"><div class="fin-top">' +
+    '<div onclick="showSalesDetail()"><div class="fin-big">' + money(m.Total_Sales) + '<small>฿</small></div><div class="fin-lab">ยอดขายรวม</div></div>' +
+    '<div onclick="showCashDetail()"><div class="fin-lab"><span class="ok">' + ic('check') + '</span>รับแล้ว</div><div class="fin-val ok">' + money(m.Actual_Cash_In) + '<small>฿</small></div></div>' +
+    '<div onclick="ORDER_FILTER=\'owed\';go(\'orders\')"><div class="fin-lab"><span class="warn">' + ic('clock') + '</span>ค้างรับ</div><div class="fin-val warn">' + money(owed) + '<small>฿</small></div></div>' +
+    '</div><div class="fin-bot">' +
+    '<div onclick="go(\'summary\')"><div class="fin-lab">' + ic('chart') + 'กำไรสุทธิ</div><b>' + money(m.Net_Profit) + '</b></div>' +
+    '<div onclick="showPurchaseDetail()"><div class="fin-lab">' + ic('cart') + 'ซื้อของเข้า</div><b>' + money(m.Ingredient_Purchases) + '</b></div>' +
+    '<div onclick="showMarketingDetail()"><div class="fin-lab">' + ic('megaphone') + 'การตลาด</div><b>' + money(marketingTotals(m).all) + '</b></div>' +
+    '</div></div>';
+  h += '<div style="height:10px"></div>' + (low.length ? '<div class="card low"><div class="low-head">' + ic('alert') + 'วัตถุดิบใกล้หมด ' + low.length + ' รายการ</div>' + low.map(function (i) {
+    var buy = i.free < 0 ? Math.ceil(-i.free) : Math.max(Math.ceil(i.reorder - i.onHand), 0);
+    return '<div class="low-row"><b>' + esc(i.name) + '</b>' + stockBadge(i.free < 0 ? 'SHORT' : i.status) +
+      '<div class="muted">เหลือ ' + money(i.onHand) + ' ' + esc(i.unit) + (buy ? ' · <span class="warn">ซื้อเพิ่ม ' + money(buy) + ' ' + esc(i.unit) + '</span>' : '') +
+      (i.free < 0 ? ' · ออเดอร์ต้องใช้ ' + money(i.reserved) : '') + '</div></div>';
+  }).join('') + '</div>' : '<div class="card low okc"><div class="low-head">' + ic('check') + 'วัตถุดิบพอใช้ทุกอย่าง</div></div>');
   return h;
 }
 var PWA_LINK = '';
@@ -477,6 +646,27 @@ function fillPwaLink() {
   function show() { var a = $('pwaLink'); if (a && PWA_LINK) { a.href = PWA_LINK; a.style.display = 'flex'; } }
   if (PWA_LINK) return show();
   call('getPwaLink').then(function (u) { PWA_LINK = u || ''; show(); }).catch(function () {});
+}
+function homeTasks() {   // one list, most urgent first; an order shows once
+  var out = [], seen = {};
+  [['late', HOME.late], ['today', HOME.today], ['tomorrow', HOME.tomorrow], ['waiting', HOME.waiting], ['track', S.orders.filter(needsTracking)]].forEach(function (g) {
+    g[1].forEach(function (o) { if (!seen[o.id]) { seen[o.id] = 1; out.push({ o: o, kind: g[0] }); } });
+  });
+  return out;
+}
+var TASK_FLAG = { late: ['เลยกำหนด', 'late'], today: ['ส่งวันนี้', 'today'], tomorrow: ['ส่งพรุ่งนี้', 'tom'] };
+function taskRow(t) {
+  var o = t.o, f = TASK_FLAG[t.kind], track = t.kind === 'track';
+  var owe = !track && o.status !== 'Cancelled' && o.balance > 0 ? (o.check === 'Waiting deposit' ? 'มัดจำ ' + money(Math.max(o.deposit - o.paid, 0)) : 'ค้าง ' + money(o.balance)) : '';
+  return '<div class="task' + (t.kind === 'late' ? ' late' : '') + '" onclick="' + (track ? 'formTracking' : 'openOrder') + '(\'' + esc(o.id) + '\')">' +
+    '<div class="task-main"><div class="task-l1"><b>' + esc(o.customer || '-') + '</b>' + (f ? '<span class="tflag ' + f[1] + '">' + f[0] + '</span>' : '') +
+    (track ? '<span class="badge b-track">รอเลขพัสดุ</span>' : badge(o.status)) + '</div>' +
+    '<div class="muted">' + esc(o.id) + ' · ส่ง ' + thDate(o.delivery) + '</div></div>' +
+    '<div class="task-amt">' + (track ? '<span class="addtrk">' + ic('truck') + 'ใส่เลข</span>' : money(o.total) + ' ฿' + (owe ? '<small>' + owe + '</small>' : '')) + '</div></div>';
+}
+function showTasks() {
+  var tl = HOME.tasks || [];
+  openSheet('<h2>งานที่ต้องจัดการ (' + tl.length + ')</h2><div class="tasks">' + tl.map(taskRow).join('') + '</div>');
 }
 var HOME_TITLES = { today: 'ส่งวันนี้', tomorrow: 'ส่งพรุ่งนี้', waiting: 'รอโอนมัดจำ', late: 'เลยกำหนดส่ง (ยังไม่ได้ส่ง)' };
 function showOrderList(key) {
@@ -528,12 +718,12 @@ function calendarHtml() {
     list.forEach(function (e) { var g = (ACT[e.type] || ACT.EXPENSE).g; if (groups.indexOf(g) === -1) groups.push(g); });
     groups.sort(function (a, b) { return Object.keys(ACT_GROUP).indexOf(a) - Object.keys(ACT_GROUP).indexOf(b); });
     h += '<div class="cal-day' + (ds === S.today ? ' today' : '') + (ds === CAL.sel ? ' sel' : '') + '" onclick="calPick(\'' + ds + '\')">' + d +
-      '<div class="cal-dots">' + (groups.length > 4 ? groups.slice(0, 3) : groups).map(function (g) { return '<span class="cal-dot" style="background:' + ACT_GROUP[g].color + '"></span>'; }).join('') +
-      (groups.length > 4 ? '<span class="cal-more">+' + (groups.length - 3) + '</span>' : '') + '</div></div>';
+      '<div class="cal-dots">' + (groups.length > 3 ? groups.slice(0, 2) : groups).map(function (g) { return '<span class="cal-dot" style="background:' + ACT_GROUP[g].color + '"></span>'; }).join('') +
+      (groups.length > 3 ? '<span class="cal-more">+' + (groups.length - 2) + '</span>' : '') + '</div></div>';
   }
   h += '</div><div class="cal-legend">' + Object.keys(ACT_GROUP).map(function (g) {
     return '<span><span class="cal-dot" style="background:' + ACT_GROUP[g].color + '"></span>' + ACT_GROUP[g].label + '</span>';
-  }).join('') + '</div><div class="muted" style="text-align:center;margin-top:8px">' + (evs ? 'แตะวันที่เพื่อดูกิจกรรม' : 'กำลังโหลด...') + '</div></div>';
+  }).join('') + '</div>' + (evs ? '' : '<div class="muted" style="text-align:center;margin-top:6px">กำลังโหลด...</div>') + '</div>';
   return h;
 }
 function dayActivityHtml(list) {
@@ -602,17 +792,103 @@ function showPurchaseDetail() {
     '<div class="row muted"><span>ในนี้มีบิลหักภาษีได้</span><span>' + money(billed) + ' ฿</span></div></div>' +
     '<button class="btn" type="button" onclick="formStockIn()">' + ic('plus') + ' บันทึกซื้อของเข้า</button>');
 }
-function viewOrders() {
-  var list = S.orders.filter(function (o) {
-    if (ORDER_FILTER === 'active') return o.status !== 'Completed' && o.status !== 'Cancelled';
-    if (ORDER_FILTER === 'wait') return o.status === 'Awaiting Deposit' || o.status === 'Inquiry';
-    if (ORDER_FILTER === 'owed') return ['Cancelled', 'Completed', 'Awaiting Deposit', 'Inquiry'].indexOf(o.status) === -1 && o.balance > 0;
-    return true;
+var ORDER_Q = '', ORDER_SUB = { status: '', channel: '', method: '' };
+var ORDER_TILES = [['active', 'ดำเนินการ', 'orders'], ['wait', 'รอมัดจำ', 'wallet'], ['owed', 'ค้างเก็บ', 'clock'], ['all', 'ทั้งหมด', 'box']];
+function orderInFilter(o, k) {
+  if (k === 'active') return o.status !== 'Completed' && o.status !== 'Cancelled';
+  if (k === 'wait') return o.status === 'Awaiting Deposit' || o.status === 'Inquiry';
+  if (k === 'owed') return ['Cancelled', 'Completed', 'Awaiting Deposit', 'Inquiry'].indexOf(o.status) === -1 && o.balance > 0;
+  return true;
+}
+function orderClosed(o) { return ['Delivered', 'Completed', 'Cancelled'].indexOf(o.status) !== -1; }
+function shortMethod(o) {
+  var m = String(o.method || '');
+  if (m.indexOf('รับเอง') !== -1) return 'มารับเอง';
+  if (m.indexOf('ส่งเอง') !== -1) return 'ส่งเอง';
+  if (m.indexOf('มีค่าส่ง') !== -1 || o.courier) return o.courier || 'ขนส่ง';
+  return m || '-';
+}
+function orderRow(o, withDate) {
+  var d = dayOf(o.delivery), late = !orderClosed(o) && d && d < S.today;
+  var owe = o.status !== 'Cancelled' && o.balance > 0 ? (o.check === 'Waiting deposit' ? 'มัดจำ ' + money(Math.max(o.deposit - o.paid, 0)) : 'ค้าง ' + money(o.balance)) : '';
+  var when = withDate || late ? thDate(o.delivery) : (String(o.delivery).slice(11, 16) || 'ไม่ระบุเวลา');
+  return '<div class="task orow' + (late ? ' late' : '') + (o.status === 'Completed' || o.status === 'Cancelled' ? ' done' : '') + '" onclick="openOrder(\'' + esc(o.id) + '\')">' + chIcon(o.channel) +
+    '<div class="task-main"><div class="task-l1"><b>' + esc(o.customer || '-') + '</b>' + badge(o.status) + '</div>' +
+    '<div class="muted">' + esc(o.id) + ' · ' + when + ' · ' + esc(shortMethod(o)) + '</div></div>' +
+    '<div class="task-amt">' + money(o.total) + ' ฿' + (owe ? '<small>' + owe + '</small>' : '') + '</div></div>';
+}
+function ordersBase() {
+  var q = ORDER_Q.trim().toLowerCase(), cust = {};
+  S.customers.forEach(function (c) { cust[c.id] = c; });
+  return S.orders.filter(function (o) {
+    if (ORDER_SUB.status && o.status !== ORDER_SUB.status) return false;
+    if (ORDER_SUB.channel && o.channel !== ORDER_SUB.channel) return false;
+    if (ORDER_SUB.method && o.method !== ORDER_SUB.method) return false;
+    if (!q) return true;
+    var c = cust[o.customerId] || {};
+    return [o.customer, o.id, c.phone, o.trackingNo].join(' ').toLowerCase().indexOf(q) !== -1;
   });
-  var chip = function (k, l) { return '<button type="button" class="chip' + (ORDER_FILTER === k ? ' on' : '') + '" onclick="ORDER_FILTER=\'' + k + '\';render()">' + l + '</button>'; };
-  return '<div class="chips">' + chip('active', 'กำลังดำเนินการ') + chip('wait', 'รอมัดจำ') + chip('owed', 'ค้างเก็บ') + chip('all', 'ทั้งหมด') + '</div>' +
-    '<div class="card">' + (list.length ? list.map(orderCard).join('') : '<div class="empty">ไม่มีออเดอร์</div>') + '</div>' +
-    '<button class="btn" type="button" onclick="formOrder()">' + ic('plus') + ' ออเดอร์ใหม่</button>';
+}
+function ordersBody() {
+  var base = ordersBase(), t = S.today, tm = addDays(t, 1);
+  var list = base.filter(function (o) { return orderInFilter(o, ORDER_FILTER); });
+  var newest = ORDER_FILTER === 'all';
+  var h = '<div class="today-grid otiles">' + ORDER_TILES.map(function (k) {
+    var n = base.filter(function (o) { return orderInFilter(o, k[0]); }).length;
+    return '<div class="tile' + (ORDER_FILTER === k[0] ? ' on' : '') + (n ? '' : ' zero') + '" onclick="ORDER_FILTER=\'' + k[0] + '\';refreshOrders()"><div class="n">' + n + '</div><div class="l">' + ic(k[2]) + k[1] + '</div></div>';
+  }).join('') + '</div>';
+  if (!list.length) return h + '<div class="card" style="margin-top:12px"><div class="empty">' + (ORDER_Q || subCount() ? 'ไม่พบออเดอร์ที่ค้นหา' : 'ไม่มีออเดอร์') + '</div></div>';
+  var groups = {}, keys = [];
+  list.forEach(function (o) {
+    var d = dayOf(o.delivery), k = !d ? 'none' : (!orderClosed(o) && d < t ? 'late' : d);
+    if (!groups[k]) { groups[k] = []; keys.push(k); }
+    groups[k].push(o);
+  });
+  keys.sort(function (a, b) {
+    var r = function (k) { return k === 'late' ? 0 : k === 'none' ? 3 : (!newest && k < t) ? 2 : 1; };
+    var ra = r(a);
+    return ra - r(b) || ((newest || ra === 2) ? (a < b ? 1 : -1) : (a < b ? -1 : 1));
+  });
+  keys.forEach(function (k) {
+    var g = groups[k].sort(function (a, b) { return String(a.delivery).localeCompare(String(b.delivery)); });
+    var label = k === 'late' ? ic('alert') + 'เลยกำหนด' : k === 'none' ? 'ยังไม่กำหนดวันส่ง' :
+      (k === t ? 'ส่งวันนี้ · ' : k === tm ? 'ส่งพรุ่งนี้ · ' : 'ส่ง') + 'วัน' + TH_DAYS[new Date(k + 'T00:00:00').getDay()] + 'ที่ ' + thDate(k);
+    h += '<div class="og-head' + (k === 'late' ? ' late' : k === t ? ' today' : '') + '">' + (k === 'late' || k === 'none' ? '' : ic('calendar')) + label + ' <span class="muted">(' + g.length + ')</span></div>' +
+      '<div class="tasks">' + g.map(function (o) { return orderRow(o, k === 'late' || k === 'none'); }).join('') + '</div>';
+  });
+  return h;
+}
+function subCount() { return ['status', 'channel', 'method'].filter(function (k) { return ORDER_SUB[k]; }).length; }
+function refreshOrders() {
+  if ($('obody')) $('obody').innerHTML = ordersBody();
+  var b = $('fbtn'); if (b) { var n = subCount(); b.className = 'fbtn' + (n ? ' on' : ''); b.innerHTML = ic('filter') + 'ตัวกรอง' + (n ? ' (' + n + ')' : ''); }
+}
+function orderSearch(v) {
+  ORDER_Q = v; refreshOrders();
+  var x = $('sclear'); if (x) x.style.display = v ? '' : 'none';
+}
+function setOrderSub(k, v) { ORDER_SUB[k] = ORDER_SUB[k] === v ? '' : v; openOrderFilter(); refreshOrders(); }
+function openOrderFilter() {
+  var grp = function (k, title, vals, lab) {
+    return '<div class="fsec">' + title + '</div><div class="chips">' + vals.map(function (v) {
+      return '<button type="button" class="chip' + (ORDER_SUB[k] === v ? ' on' : '') + '" onclick="setOrderSub(\'' + k + '\',\'' + esc(v) + '\')">' + esc(lab ? lab(v) : v) + '</button>';
+    }).join('') + '</div>';
+  };
+  openSheet('<h2>ตัวกรองออเดอร์</h2>' +
+    grp('status', 'สถานะ', Object.keys(STATUS_TH), function (v) { return STATUS_TH[v]; }) +
+    grp('channel', 'ช่องทาง', S.lists.Channel || [], function (v) { return CH_TH[v] ? CH_TH[v] + ' (' + v + ')' : v; }) +
+    grp('method', 'วิธีส่ง', S.lists.Delivery_Method || []) +
+    '<div class="btns"><button class="btn sec" type="button" onclick="ORDER_SUB={status:\'\',channel:\'\',method:\'\'};openOrderFilter();refreshOrders()">ล้างตัวกรอง</button>' +
+    '<button class="btn" type="button" onclick="closeSheet()">ดูผลลัพธ์</button></div>');
+}
+function viewOrders() {
+  var n = subCount();
+  return '<div class="osearch"><div class="sbox">' + ic('search') +
+    '<input type="search" id="oq" placeholder="ค้นหาชื่อ เลขออเดอร์" value="' + esc(ORDER_Q) + '" oninput="orderSearch(this.value)" autocomplete="off">' +
+    '<button type="button" class="sclear" id="sclear" aria-label="ล้างคำค้น" onclick="$(\'oq\').value=\'\';orderSearch(\'\')"' + (ORDER_Q ? '' : ' style="display:none"') + '>×</button></div>' +
+    '<button type="button" class="fbtn' + (n ? ' on' : '') + '" id="fbtn" onclick="openOrderFilter()">' + ic('filter') + 'ตัวกรอง' + (n ? ' (' + n + ')' : '') + '</button></div>' +
+    '<div id="obody">' + ordersBody() + '</div>' +
+    '<div style="height:12px"></div><button class="btn" type="button" onclick="formOrder()">' + ic('plus') + ' ออเดอร์ใหม่</button>';
 }
 function viewStock() {
   var order = { OUT: 0, LOW: 1, OK: 2 };
@@ -690,55 +966,102 @@ function openPlusMenu() {
 }
 
 /* ---------- order detail ---------- */
+var OD_STEPS = [['Confirmed', 'ล็อกคิว'], ['In Production', 'กำลังทำ'], ['Ready', 'พร้อมส่ง'], ['Delivered', 'ส่งแล้ว'], ['Completed', 'เสร็จ']];
+var NEXT_LABEL = { 'In Production': 'เริ่มทำ', 'Ready': 'พร้อมส่ง', 'Delivered': 'ส่งแล้ว', 'Completed': 'ปิดงาน' };
+var PAY_METHOD_TH = { 'Transfer': 'โอน', 'Cash': 'เงินสด', 'PromptPay': 'พร้อมเพย์' };
+function odSteps(o) {
+  if (o.status === 'Cancelled') return '';
+  var at = -1;
+  OD_STEPS.forEach(function (st, i) { if (st[0] === o.status) at = i; });
+  return '<div class="steps">' + OD_STEPS.map(function (st, i) {
+    return '<div class="step' + (i < at || o.status === 'Completed' ? ' done' : i === at ? ' now' : '') + '"><i></i>' + st[1] + '</div>';
+  }).join('') + '</div>';
+}
+function odWhen(o) {
+  var d = dayOf(o.delivery), t = String(o.delivery || '').slice(11, 16);
+  if (!d) return '<b>ยังไม่กำหนดวันส่ง</b>';
+  var w = new Date(d + 'T00:00:00').getDay();
+  return '<b>วัน' + TH_DAYS[w] + 'ที่ ' + thDate(d) + (t && t !== '00:00' ? ' · ' + t + ' น.' : '') + '</b>';
+}
+function odFlag(o) {
+  var d = dayOf(o.delivery), act = ['Completed', 'Cancelled', 'Delivered'].indexOf(o.status) === -1;
+  if (!d || !act) return '';
+  if (d < S.today) return '<span class="tflag late">เลยกำหนด</span>';
+  if (d === S.today) return '<span class="tflag today">วันนี้</span>';
+  if (d === addDays(S.today, 1)) return '<span class="tflag tom">พรุ่งนี้</span>';
+  return '';
+}
+function odMain(o) {   // the one big button for this status: [label, onclick]
+  var id = '\'' + esc(o.id) + '\'';
+  if (o.status === 'Inquiry') return [ic('lock') + ' ยืนยัน / ล็อกคิว', 'doConfirm(' + id + ')'];
+  if (o.status === 'Awaiting Deposit') return o.balance > 0 ? [ic('pay') + ' รับมัดจำ', 'formPayment(' + id + ')'] : [ic('lock') + ' ล็อกคิว', 'doConfirm(' + id + ')'];
+  if (o.status === 'Delivered' && o.balance > 0) return [ic('pay') + ' รับเงินที่เหลือ', 'formPayment(' + id + ')'];
+  var nx = NEXT_STATUS[o.status];
+  if (!nx) return null;
+  if (nx === 'Delivered' && isShipped(o)) return [ic('truck') + ' ส่งแล้ว + ค่าส่ง', 'formTracking(' + id + ')'];
+  return [ic(nx === 'Completed' ? 'check' : 'arrow') + ' ' + NEXT_LABEL[nx], 'doStatus(' + id + ',\'' + nx + '\')'];
+}
 function openOrder(id) {
   var o = findOrder(id);
   if (!o) { toast('ไม่พบออเดอร์'); return; }
+  var q = '\'' + esc(o.id) + '\'';
+  var active = o.status !== 'Completed' && o.status !== 'Cancelled';
+  var main = active ? odMain(o) : null;
   var items = o.items.map(function (i) {
-    return '<div class="list-item"><div class="row"><span>' + esc(i.name) + ' × ' + money(i.qty) + '</span><b>' + money(i.lineTotal) + '</b></div>' +
+    return '<div class="od-row"><span>' + esc(i.name) + ' × ' + money(i.qty) +
       (i.details ? '<div class="muted">' + esc(i.details) + '</div>' : '') +
-      (i.refImage ? '<a class="muted" href="' + esc(i.refImage) + '" target="_blank">' + ic('camera') + ' รูปตัวอย่างจากลูกค้า</a>' : '') + '</div>';
-  }).join('');
-  var pays = o.payments.map(function (p) {
-    return '<div class="row list-item"><span>' + thDate(p.date) + ' · ' + esc(TYPE_TH[p.type] || p.type) + (p.slip ? ' · <a href="' + esc(p.slip) + '" target="_blank">สลิป</a>' : '') + '</span><b>' + money(p.amount) + '</b></div>';
+      (i.refImage ? '<div><a class="muted" href="' + esc(i.refImage) + '" target="_blank">' + ic('camera') + ' รูปตัวอย่างจากลูกค้า</a></div>' : '') +
+      '</span><b>' + money(i.lineTotal) + '</b></div>';
   }).join('');
   var giftCost = 0;
   var gifts = (o.freebies || []).map(function (g) {
     giftCost += g.cost;
-    return '<div class="row list-item"><span>' + esc(g.desc) + '</span><span class="muted">' + money(g.cost) + '</span></div>';
+    return '<div class="od-row"><span>' + ic('gift') + ' แถม: ' + esc(g.desc) + '</span><span>' + money(g.cost) + '</span></div>';
   }).join('');
-  var active = o.status !== 'Completed' && o.status !== 'Cancelled';
-  var pending = o.status === 'Awaiting Deposit' || o.status === 'Inquiry';
-  var acts = '';
-  if (active) {
-    if (o.balance > 0) acts += '<button class="btn" type="button" onclick="formPayment(\'' + esc(o.id) + '\')">' + ic('pay') + ' รับเงิน</button>';
-    if (pending) acts += '<button class="btn" type="button" onclick="doConfirm(\'' + esc(o.id) + '\')">' + ic('lock') + ' ยืนยัน / ล็อกคิว</button>';
-    if (NEXT_STATUS[o.status] === 'Delivered' && isShipped(o))
-      acts += '<button class="btn" type="button" onclick="formTracking(\'' + esc(o.id) + '\')">' + ic('truck') + (hasTracking(o) ? ' ส่งแล้ว + ใส่ค่าส่ง' : ' ส่งแล้ว + เลขพัสดุ / ค่าส่ง') + '</button>';
-    else if (NEXT_STATUS[o.status]) acts += '<button class="btn" type="button" onclick="doStatus(\'' + esc(o.id) + '\',\'' + NEXT_STATUS[o.status] + '\')">' + ic('arrow') + ' ' + esc(STATUS_TH[NEXT_STATUS[o.status]]) + '</button>';
-    acts += '<button class="btn sec" type="button" onclick="formReschedule(\'' + esc(o.id) + '\')">' + ic('calendar') + ' เลื่อนวันส่ง</button>';
-    acts += '<button class="btn sec" type="button" onclick="formExpense(\'Marketing - Freebie\',\'' + esc(o.id) + '\')">' + ic('gift') + ' แถมของ</button>';
-    acts += '<button class="btn bad" type="button" onclick="formCancel(\'' + esc(o.id) + '\')">ยกเลิกออเดอร์</button>';
-  }
-  openSheet('<h2>' + esc(o.customer) + ' ' + badge(o.status) + '</h2>' +
-    '<div class="muted">' + esc(o.id) + ' · ' + esc(o.channel) + ' · สั่ง ' + thDate(o.date) + '</div>' +
-    '<div class="card" style="margin-top:10px"><div class="row"><span>ส่ง</span><b>' + thDate(o.delivery) + '</b></div><div class="muted">' + esc(o.method) + '</div>' + (o.note ? '<div class="muted">โน้ต: ' + esc(o.note) + '</div>' : '') + '</div>' +
-    '<div class="card">' + (items || '<div class="empty">ไม่มีรายการ</div>') + '</div>' +
-    (gifts ? '<div class="card"><div class="row"><b>' + ic('gift') + ' ของแถม</b><span class="muted">ต้นทุน ' + money(giftCost) + '</span></div>' + gifts + '</div>' : '') +
-    '<div class="sum">' +
-      '<div class="row"><span>ค่าสินค้า</span><span>' + money(o.itemsTotal) + '</span></div>' +
-      (o.shipping || o.shipDisc ? '<div class="row"><span>ค่าส่ง' + (o.shipDisc ? ' <span class="muted">(จริง ' + money(o.shipCost) + ' · ร้านช่วย ' + money(o.shipDisc) + ')</span>' : '') + '</span><span>' + money(o.shipping) + '</span></div>' : '') +
-      (o.discount ? '<div class="row"><span>ส่วนลด</span><span>-' + money(o.discount) + '</span></div>' : '') +
-      '<div class="row"><b>ยอดรวม</b><b>' + money(o.total) + ' ฿</b></div>' +
-      '<div class="row muted"><span>' + esc(o.term) + ' · มัดจำที่ต้องได้</span><span>' + money(o.deposit) + '</span></div>' +
-      '<div class="row"><span>รับแล้ว</span><span class="ok">' + money(o.paid) + '</span></div>' +
-      '<div class="row"><b>ค้างชำระ</b><b class="' + (o.balance > 0 ? 'warn' : 'ok') + '">' + money(o.balance) + ' ฿</b></div>' +
-      (o.profit !== null && o.status !== 'Cancelled' ? '<div class="row muted"><span>ต้นทุน (ล็อกแล้ว) / กำไรขั้นต้น</span><span>' + money(o.cogs) + ' / ' + money(o.profit) + '</span></div>' : '') +
-    '</div>' +
-    (pays ? '<h2>การชำระเงิน</h2><div class="card">' + pays + '</div>' : '') +
+  var pays = o.payments.map(function (p) {
+    return '<div class="od-tl"><span class="dot"></span><div class="m"><b>' + money(p.amount) + ' ฿</b>' + thDate(p.date) + ' · ' +
+      esc(TYPE_TH[p.type] || p.type) + (PAY_METHOD_TH[p.method] ? ' · ' + PAY_METHOD_TH[p.method] : '') + '</div>' +
+      (p.slip ? '<a href="' + esc(p.slip) + '" target="_blank">ดูสลิป</a>' : '') + '</div>';
+  }).join('');
+  var late = active && dayOf(o.delivery) && dayOf(o.delivery) < S.today;
+  var owe = o.balance > 0 ? (late ? 'owe late' : 'owe') : 'owe zero';
+  var more = [];
+  if (active && o.balance > 0 && !(main && main[1].indexOf('formPayment') === 0)) more.push('<button class="btn sec" type="button" onclick="formPayment(' + q + ')">' + ic('pay') + ' รับเงิน</button>');
+  if (active && o.status === 'Awaiting Deposit' && o.balance > 0) more.push('<button class="btn sec" type="button" onclick="doConfirm(' + q + ')">' + ic('lock') + ' ล็อกคิว</button>');
+  if (active && o.status === 'Delivered' && o.balance > 0) more.push('<button class="btn sec" type="button" onclick="doStatus(' + q + ',\'Completed\')">' + ic('check') + ' ปิดงาน</button>');
+  if (active) more.push('<button class="btn sec" type="button" onclick="formReschedule(' + q + ')">' + ic('calendar') + ' เลื่อนวันส่ง</button>');
+  if (active) more.push('<button class="btn sec" type="button" onclick="formExpense(\'Marketing - Freebie\',' + q + ')">' + ic('gift') + ' แถมของ</button>');
+  more.push('<button class="btn sec" type="button" onclick="openInvoice(' + q + ')">' + ic('receipt') + ' ใบแจ้งหนี้</button>');
+  more.push('<button class="btn sec" type="button" onclick="repeatOrder(' + q + ')">' + ic('repeat') + ' สั่งซ้ำ</button>');
+  openSheet(
+    '<div class="od-head">' + chIcon(o.channel) + '<div style="min-width:0"><div class="od-name">' + esc(o.customer) + ' ' + badge(o.status) + '</div>' +
+      '<div class="od-sub">' + esc(o.id) + ' · ' + esc(CH_TH[o.channel] || o.channel) + ' · สั่ง ' + thDate(o.date) + '</div></div></div>' +
+    odSteps(o) +
+    '<div class="od-card"><div class="od-h">' + ic('calendar') + ' กำหนดส่ง<span class="r">' + odFlag(o) + '</span></div>' +
+      '<div class="od-when">' + odWhen(o) + '</div>' +
+      '<div class="od-line">' + ic('truck') + '<span>' + esc(o.method || '-') + (o.courier ? ' · ' + esc(o.courier) : '') + '</span></div>' +
+      (o.note ? '<div class="od-line">' + ic('note') + '<span>' + esc(o.note) + '</span></div>' : '') + '</div>' +
+    '<div class="od-card"><div class="od-h">' + ic('cake') + ' รายการสินค้า<span class="r">' + o.items.length + ' รายการ</span></div>' +
+      (items || '<div class="empty">ไม่มีรายการ</div>') +
+      (gifts ? '<div class="od-gifts">' + gifts + '</div>' : '') + '</div>' +
+    '<div class="od-card"><div class="od-h">' + ic('wallet') + ' ยอดชำระ</div>' +
+      '<div class="od-row"><span>ค่าสินค้า</span><b>' + money(o.itemsTotal) + '</b></div>' +
+      (o.shipping || o.shipDisc ? '<div class="od-row"><span>ค่าส่ง</span><b>' + money(o.shipping) + '</b></div>' : '') +
+      (o.discount ? '<div class="od-row"><span>ส่วนลด</span><b>-' + money(o.discount) + '</b></div>' : '') +
+      '<div class="od-total"><span>ยอดรวม</span><b>' + money(o.total) + ' ฿</b></div>' +
+      '<div class="od-pay2"><div class="got">รับแล้ว<b>' + money(o.paid) + ' ฿</b></div>' +
+        '<div class="' + owe + '">' + 'ค้างชำระ' + (o.balance > 0 ? (late ? ' · เลยกำหนด' : '') : ' <span class="paid-ok">' + ic('check') + ' ครบแล้ว</span>') + '<b>' + money(o.balance) + ' ฿</b></div></div>' +
+      '<div class="od-term">เงื่อนไข: ' + esc(o.term) + (o.deposit && o.deposit < o.total ? ' · มัดจำ ' + money(o.deposit) + ' ฿' : '') + '</div></div>' +
+    (pays ? '<div class="od-card"><div class="od-h">' + ic('pay') + ' การชำระเงิน<span class="r">' + o.payments.length + ' ครั้ง</span></div>' + pays + '</div>' : '') +
     trackingBlock(o) +
-    (active ? '<div class="btns">' + acts + '</div>' : '') +
-    '<div class="btns"><button class="btn" type="button" onclick="openInvoice(\'' + esc(o.id) + '\')">' + ic('receipt') + ' ใบแจ้งหนี้</button>' +
-    '<button class="btn sec" type="button" onclick="repeatOrder(\'' + esc(o.id) + '\')">' + ic('repeat') + ' สั่งซ้ำ</button></div>');
+    (o.profit !== null && o.status !== 'Cancelled' ?
+      '<div class="od-private"><div class="od-h">' + ic('lock') + ' ข้อมูลภายในร้าน<span class="r">ไม่แสดงให้ลูกค้า</span></div>' +
+        '<div class="od-pay2"><div>ต้นทุน (ล็อกแล้ว)<b>' + money(o.cogs) + ' ฿</b></div><div>กำไรขั้นต้น<b>' + money(o.profit) + ' ฿</b></div></div>' +
+        (giftCost ? '<div class="od-term">ต้นทุนของแถม ' + money(giftCost) + ' ฿ (นับเป็นค่าการตลาด)</div>' : '') + '</div>' : '') +
+    '<div class="od-acts">' + more.join('') + '</div>' +
+    (active ? '<button class="od-cancel" type="button" onclick="formCancel(' + q + ')">ยกเลิกออเดอร์</button>' : '') +
+    (main ? '<div class="sticky-bar od-bar"><div class="sb-sum">' + (o.balance > 0 ? 'ค้างชำระ' : 'ยอดรวม') + '<b>' + money(o.balance > 0 ? o.balance : o.total) + ' ฿</b></div>' +
+      '<button class="btn" type="button" onclick="' + main[1] + '">' + main[0] + '</button></div>' : ''));
 }
 /* ---------- invoice image (template "MaJakRak invoice": A4 794 x 1123, drawn on a canvas) ----------
    Bank details and the PromptPay QR come from the server (getInvoiceInfo), never from this file. */
@@ -958,16 +1281,19 @@ function needsTracking(o) {   // shipped already, but nothing for the customer t
 }
 function trackingBlock(o) {
   if (!isShipped(o) || ['Confirmed', 'In Production', 'Ready', 'Delivered', 'Completed'].indexOf(o.status) === -1) return '';
+  var fee = o.shipDisc ? '<div class="od-fee"><div>ค่าส่งจริง<b>' + money(o.shipCost) + '</b></div><div>ลูกค้าจ่าย<b>' + money(o.shipping) + '</b></div>' +
+    '<div>ร้านช่วย<b>' + money(o.shipDisc) + '</b></div></div>' : '';
   if (!hasTracking(o)) {
     if (o.status !== 'Delivered' && o.status !== 'Completed') return '';
-    return '<h2>การจัดส่ง</h2><div class="card"><div class="warn">ยังไม่มีเลขพัสดุ / ลิงก์ติดตาม</div>' +
-      '<button class="btn" type="button" onclick="formTracking(\'' + esc(o.id) + '\')">' + ic('truck') + ' ใส่เลขพัสดุ / ลิงก์ไรเดอร์</button></div>';
+    return '<div class="od-card"><div class="od-h">' + ic('truck') + ' การจัดส่ง</div><div class="warn">ยังไม่มีเลขพัสดุ / ลิงก์ติดตาม</div>' + fee +
+      '<button class="btn" type="button" style="margin-top:10px" onclick="formTracking(\'' + esc(o.id) + '\')">' + ic('truck') + ' ใส่เลขพัสดุ / ลิงก์ไรเดอร์</button></div>';
   }
-  return '<h2>การจัดส่ง</h2><div class="card">' +
-    '<div class="row"><span>' + esc(o.courier || 'ขนส่ง') + '</span>' + (o.trackingNo ? '<b>' + esc(o.trackingNo) + '</b>' : '') + '</div>' +
-    (o.trackingUrl ? '<a class="muted" href="' + esc(o.trackingUrl) + '" target="_blank">เปิดหน้าติดตาม</a>' : '') +
-    '<div class="msgbox" id="shipMsg" style="margin-top:8px">' + esc(shippingMessage(o)) + '</div>' +
-    '<div class="btns"><button class="btn" type="button" onclick="copyText(\'shipMsg\')">' + ic('copy') + ' คัดลอกส่งลูกค้า</button>' +
+  return '<div class="od-card"><div class="od-h">' + ic('truck') + ' การจัดส่ง<span class="r">' + esc(o.courier || 'ขนส่ง') + '</span></div>' +
+    (o.trackingNo ? '<div class="od-row"><span>เลขพัสดุ</span><b>' + esc(o.trackingNo) + '</b></div>' : '') +
+    fee +
+    (o.trackingUrl ? '<a class="od-link" href="' + esc(o.trackingUrl) + '" target="_blank">' + ic('link') + ' เปิดหน้าติดตาม</a>' : '') +
+    '<div class="od-msg">ข้อความแจ้งลูกค้า<div class="msgbox" id="shipMsg">' + esc(shippingMessage(o)) + '</div></div>' +
+    '<div class="od-acts" style="margin-top:10px"><button class="btn" type="button" onclick="copyText(\'shipMsg\')">' + ic('copy') + ' คัดลอกส่งลูกค้า</button>' +
     '<button class="btn sec" type="button" onclick="formTracking(\'' + esc(o.id) + '\')">แก้ไข</button></div></div>';
 }
 function shippingMessage(o) {
