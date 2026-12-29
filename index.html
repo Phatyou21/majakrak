@@ -289,6 +289,13 @@
   .od-pay2 .owe.late { background: var(--bad-bg); color: var(--bad); }
   .od-pay2 .owe.zero { background: var(--ok-bg); color: var(--ok); }
   .od-tip { color: var(--ok); margin-top: 8px; }
+  .cum-top { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+  .cum-top div { background: var(--soft); border-radius: 12px; padding: 8px; font-size: 11px; color: var(--muted); min-width: 0; }
+  .cum-top b { display: block; font-size: 17px; color: var(--text); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .cum-top .pf { background: var(--ok-bg); color: var(--ok); }
+  .cum-top .pf b { color: var(--ok); }
+  .cum-top .pf.loss { background: var(--bad-bg); color: var(--bad); }
+  .cum-top .pf.loss b { color: var(--bad); }
   .od-tip span { display: flex; align-items: center; gap: 6px; }
   .od-tip svg { width: 16px; height: 16px; }
   .py-over { background: var(--warn-bg); border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: 13px; }
@@ -452,6 +459,8 @@ var EXP_HINT = {
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function money(n) { n = Number(n) || 0; return n.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+function signed(n) { n = Number(n) || 0; return (n < 0 ? '−' : '+') + money(Math.abs(n)); }
+function thYm(ym) { var m = String(ym || '').match(/^(\d{4})-(\d{2})/); return m ? TH_MONTHS[Number(m[2]) - 1] + ' ' + (Number(m[1]) + 543) : ''; }
 function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isNaN(n) ? 0 : n; }
 function thDate(s) {
   if (!s) return '-';
@@ -638,7 +647,7 @@ function viewHome() {
     '<div onclick="showCashDetail()"><div class="fin-lab"><span class="ok">' + ic('check') + '</span>รับแล้ว</div><div class="fin-val ok">' + money(m.Actual_Cash_In) + '<small>฿</small></div></div>' +
     '<div onclick="ORDER_FILTER=\'owed\';go(\'orders\')"><div class="fin-lab"><span class="warn">' + ic('clock') + '</span>ค้างรับ</div><div class="fin-val warn">' + money(owed) + '<small>฿</small></div></div>' +
     '</div><div class="fin-bot">' +
-    '<div onclick="go(\'summary\')"><div class="fin-lab">' + ic('chart') + 'กำไรสุทธิ</div><b>' + money(m.Net_Profit) + '</b></div>' +
+    '<div onclick="go(\'summary\')"><div class="fin-lab">' + ic('chart') + (num(m.Net_Profit) < 0 ? 'ขาดทุน' : 'กำไรสุทธิ') + '</div><b' + (num(m.Net_Profit) < 0 ? ' class="bad">' + signed(m.Net_Profit) : '>' + money(m.Net_Profit)) + '</b></div>' +
     '<div onclick="showPurchaseDetail()"><div class="fin-lab">' + ic('cart') + 'ซื้อของเข้า</div><b>' + money(m.Ingredient_Purchases) + '</b></div>' +
     '<div onclick="showMarketingDetail()"><div class="fin-lab">' + ic('megaphone') + 'การตลาด</div><b>' + money(marketingTotals(m).all) + '</b></div>' +
     '</div></div>';
@@ -766,22 +775,26 @@ function dayActivityHtml(list) {
   var moneyIn = 0, moneyOut = 0;
   list.forEach(function (e) {
     var g = (ACT[e.type] || {}).g;
-    if (g === 'money' || e.type === 'REFUND') moneyIn += e.amount;
+    if (g === 'money') moneyIn += e.amount;
+    else if (e.type === 'REFUND') moneyOut += Math.abs(e.amount);
     else if (g === 'purchase' || g === 'mkt' || e.type === 'EXPENSE') moneyOut += e.amount;
   });
   return '<div class="card">' + list.map(function (e) {
     var a = ACT[e.type] || ACT.EXPENSE, isOrder = /^ORD-/.test(e.ref) && findOrder(e.ref);
     var title = (e.type === 'MARKETING' || e.type === 'EXPENSE') ? (EXP_CAT_TH[e.title] || e.title).replace('การตลาด: ', '') : e.title;
-    var amt = e.type === 'WASTE' ? '' : '<b class="' + (a.g === 'money' ? 'ok' : (a.g === 'purchase' || a.g === 'mkt' || a.g === 'out') ? 'outc' : '') + '">' + money(e.amount) + ' ฿</b>';
+    var isOut = e.type === 'REFUND' || a.g === 'purchase' || a.g === 'mkt' || a.g === 'out';
+    var amt = e.type === 'WASTE' ? '' : a.g === 'order' || a.g === 'delivery' ? '<b class="muted">' + money(e.amount) + ' ฿</b>' :
+      '<b class="' + (e.type === 'REFUND' ? 'bad' : isOut ? 'outc' : 'ok') + '">' + (isOut ? '−' : '+') + money(Math.abs(e.amount)) + ' ฿</b>';
     var col = ACT_GROUP[a.g].color;
     return '<div class="list-item act' + (isOrder ? ' tap' : '') + '"' + (isOrder ? ' onclick="openOrder(\'' + esc(e.ref) + '\')"' : '') + '>' +
       '<span class="act-ic" style="color:' + col + ';background:' + col + '1f">' + ic(a.ic) + '</span><div class="act-body">' +
       '<div class="row"><span><b>' + esc(a.label) + '</b> · ' + esc(title) + '</span>' + amt + '</div>' +
-      '<div class="row muted"><span>' + (e.time ? esc(e.time) + ' · ' : '') + esc(e.detail) + '</span>' +
+      '<div class="row muted"><span>' + (e.time ? esc(e.time) + ' · ' : '') + esc(String(e.detail).replace(/ · Transfer$/, ' · โอน').replace(/ · PromptPay$/, ' · พร้อมเพย์').replace(/ · Cash$/, ' · เงินสด')) + '</span>' +
       (e.link ? '<a href="' + esc(e.link) + '" target="_blank" onclick="event.stopPropagation()">' + (a.g === 'money' ? 'สลิป' : 'ใบเสร็จ') + '</a>' : '') + '</div></div></div>';
   }).join('') +
   ((moneyIn || moneyOut) ? '<div class="sum"><div class="row"><span>เงินเข้า</span><b class="ok">' + money(moneyIn) + ' ฿</b></div>' +
-    '<div class="row"><span>จ่ายออก (ซื้อของ การตลาด ค่าใช้จ่าย)</span><b class="outc">' + money(moneyOut) + ' ฿</b></div></div>' : '') + '</div>';
+    '<div class="row"><span>จ่ายออก</span><b class="outc">' + money(moneyOut) + ' ฿</b></div>' +
+    '<div class="row"><b>คงเหลือสุทธิวันนี้</b><b class="' + (moneyIn - moneyOut < 0 ? 'bad' : 'ok') + '">' + signed(moneyIn - moneyOut) + ' ฿</b></div></div>' : '') + '</div>';
 }
 /* Home card details: sales = orders delivered this month (same rule as the Dashboard tab),
    cash = payments received this month. */
@@ -963,11 +976,25 @@ function marketingBlock(m) {
 function viewSummary() {
   var m = (S.dash && S.dash.month) || {}, tx = (S.dash && S.dash.tax) || {};
   var r = function (l, v, cls) { return '<div class="row list-item"><span>' + l + '</span><b class="' + (cls || '') + '">' + money(v) + ' ฿</b></div>'; };
-  var h = '<h2>เดือนนี้ ' + esc(m.Month || '') + '</h2><div class="card">' +
+  var pr = function (l, v) { return num(v) < 0 ? '<div class="row list-item"><span>' + l + ' (ขาดทุน)</span><b class="bad">' + signed(v) + ' ฿</b></div>' : r(l, v, 'ok'); };
+  var h = '<h2>เดือนนี้ ' + esc(thYm(m.Month) || m.Month || '') + '</h2><div class="card">' +
     r('ยอดขาย (ตามวันส่ง)', m.Total_Sales) + r('เงินเข้าจริง', m.Actual_Cash_In) + r('ยอดค้างเก็บของเดือนนี้', m.Pending_Balance_30, 'warn') +
     (num(m.Tips) > 0 ? r('ทิปจากลูกค้า (บวกในกำไร)', m.Tips, 'ok') : '') +
     r('ต้นทุนสินค้าที่ขาย (COGS)', m.Total_Historical_COGS) + r('ค่าวัตถุดิบที่ซื้อ', m.Ingredient_Purchases) + r('ค่าใช้จ่ายอื่น (รวมการตลาด)', m.Other_Expenses) +
-    r('กำไรสุทธิ', m.Net_Profit, 'ok') + '</div>';
+    pr('กำไรสุทธิ', m.Net_Profit) + '</div>';
+  var c = S.dash && S.dash.cum;
+  if (c) {
+    var pct = num(c.Total_Sales) > 0 ? Math.round(num(c.Net_Profit) / num(c.Total_Sales) * 100) : 0, loss = num(c.Net_Profit) < 0;
+    h += '<h2>สะสมตั้งแต่เปิดร้าน</h2><div class="card cum">' +
+      '<div class="cum-top"><div><span>ยอดขายสะสม</span><b>' + money(c.Total_Sales) + '</b></div>' +
+      '<div><span>ต้นทุน + ค่าใช้จ่าย</span><b class="outc">' + money(num(c.Total_Historical_COGS) + num(c.Other_Expenses)) + '</b></div>' +
+      '<div class="pf' + (loss ? ' loss' : '') + '"><span>' + (loss ? 'ขาดทุนสะสม' : 'กำไรสุทธิสะสม') + '</span><b>' + (loss ? signed(c.Net_Profit) : money(c.Net_Profit)) + '</b></div></div>' +
+      '<div class="muted" style="margin:2px 0 6px">' + esc(thYm(c.from)) + (c.to !== c.from ? ' – ' + esc(thYm(c.to)) : '') + ' · ' + c.months + ' เดือน' +
+        (num(c.Total_Sales) > 0 ? ' · ' + (loss ? 'ขาดทุน ' + Math.abs(pct) : 'กำไร ' + pct) + '% ของยอดขาย' : '') + '</div>' +
+      r('เงินเข้าจริงสะสม', c.Actual_Cash_In) + r('ต้นทุนสินค้าที่ขายสะสม (COGS)', c.Total_Historical_COGS) +
+      r('ค่าใช้จ่ายอื่นสะสม (รวมการตลาด)', c.Other_Expenses) + (num(c.Tips) > 0 ? r('ทิปสะสม', c.Tips, 'ok') : '') +
+      r('ค่าวัตถุดิบที่ซื้อสะสม', c.Ingredient_Purchases) + '</div>';
+  }
   h += marketingBlock(m);
   h += '<h2>ภาษี (ช่วยคำนวณเบื้องต้น)</h2><div class="card">' +
     r('หักเหมา 60% ของเงินเข้า', m.Tax_Expense_Flat_60) + r('หักตามบิลจริง', m.Tax_Expense_Actual_Bills) +
