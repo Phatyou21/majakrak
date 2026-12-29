@@ -140,6 +140,8 @@
   .task-main .muted { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tflag { font-size: 11.5px; font-weight: 700; margin-left: 6px; }
   .tflag.late { color: var(--bad); } .tflag.today { color: var(--out); } .tflag.tom { color: var(--brown-2); }
+  .tflag.cash { color: var(--warn); } .tflag.close { color: var(--ok); } .tflag.soon { color: var(--muted); }
+  .today-grid:not(.otiles) .tile .l { flex-direction: column; gap: 1px; white-space: nowrap; }
   .task-amt { border-left: 1px solid var(--line); padding-left: 10px; min-width: 66px; text-align: right; font-weight: 700; font-size: 14.5px;
     font-variant-numeric: tabular-nums; white-space: nowrap; }
   .task-amt small { display: block; font-size: 11.5px; font-weight: 600; color: var(--warn); }
@@ -649,14 +651,25 @@ function fillPwaLink() {
 }
 function homeTasks() {   // one list, most urgent first; an order shows once
   var out = [], seen = {};
-  [['late', HOME.late], ['today', HOME.today], ['tomorrow', HOME.tomorrow], ['waiting', HOME.waiting], ['track', S.orders.filter(needsTracking)]].forEach(function (g) {
+  var t = S.today, wk = addDays(t, 7);
+  var delivered = S.orders.filter(function (o) { return o.status === 'Delivered'; });
+  var soon = S.orders.filter(function (o) {
+    var d = dayOf(o.delivery);
+    return ['Confirmed', 'In Production', 'Ready'].indexOf(o.status) !== -1 && d > addDays(t, 1) && d <= wk;
+  }).sort(function (a, b) { return a.delivery < b.delivery ? -1 : 1; });
+  [['late', HOME.late], ['today', HOME.today], ['tomorrow', HOME.tomorrow],
+   ['collect', delivered.filter(function (o) { return o.balance > 0; })], ['waiting', HOME.waiting],
+   ['track', S.orders.filter(needsTracking)], ['close', delivered.filter(function (o) { return !(o.balance > 0); })],
+   ['soon', soon]].forEach(function (g) {
     g[1].forEach(function (o) { if (!seen[o.id]) { seen[o.id] = 1; out.push({ o: o, kind: g[0] }); } });
   });
   return out;
 }
-var TASK_FLAG = { late: ['เลยกำหนด', 'late'], today: ['ส่งวันนี้', 'today'], tomorrow: ['ส่งพรุ่งนี้', 'tom'] };
+var TASK_FLAG = { late: ['เลยกำหนด', 'late'], today: ['ส่งวันนี้', 'today'], tomorrow: ['ส่งพรุ่งนี้', 'tom'],
+  collect: ['เก็บเงิน', 'cash'], close: ['รอปิดงาน', 'close'] };
+function daysUntil(d) { return Math.round((new Date(dayOf(d) + 'T00:00:00') - new Date(S.today + 'T00:00:00')) / 86400000); }
 function taskRow(t) {
-  var o = t.o, f = TASK_FLAG[t.kind], track = t.kind === 'track';
+  var o = t.o, f = t.kind === 'soon' ? ['อีก ' + daysUntil(o.delivery) + ' วัน', 'soon'] : TASK_FLAG[t.kind], track = t.kind === 'track';
   var owe = !track && o.status !== 'Cancelled' && o.balance > 0 ? (o.check === 'Waiting deposit' ? 'มัดจำ ' + money(Math.max(o.deposit - o.paid, 0)) : 'ค้าง ' + money(o.balance)) : '';
   return '<div class="task' + (t.kind === 'late' ? ' late' : '') + '" onclick="' + (track ? 'formTracking' : 'openOrder') + '(\'' + esc(o.id) + '\')">' +
     '<div class="task-main"><div class="task-l1"><b>' + esc(o.customer || '-') + '</b>' + (f ? '<span class="tflag ' + f[1] + '">' + f[0] + '</span>' : '') +
