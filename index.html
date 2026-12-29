@@ -701,6 +701,11 @@ function openOrder(id) {
   var pays = o.payments.map(function (p) {
     return '<div class="row list-item"><span>' + thDate(p.date) + ' · ' + esc(TYPE_TH[p.type] || p.type) + (p.slip ? ' · <a href="' + esc(p.slip) + '" target="_blank">สลิป</a>' : '') + '</span><b>' + money(p.amount) + '</b></div>';
   }).join('');
+  var giftCost = 0;
+  var gifts = (o.freebies || []).map(function (g) {
+    giftCost += g.cost;
+    return '<div class="row list-item"><span>' + esc(g.desc) + '</span><span class="muted">' + money(g.cost) + '</span></div>';
+  }).join('');
   var active = o.status !== 'Completed' && o.status !== 'Cancelled';
   var pending = o.status === 'Awaiting Deposit' || o.status === 'Inquiry';
   var acts = '';
@@ -718,6 +723,7 @@ function openOrder(id) {
     '<div class="muted">' + esc(o.id) + ' · ' + esc(o.channel) + ' · สั่ง ' + thDate(o.date) + '</div>' +
     '<div class="card" style="margin-top:10px"><div class="row"><span>ส่ง</span><b>' + thDate(o.delivery) + '</b></div><div class="muted">' + esc(o.method) + '</div>' + (o.note ? '<div class="muted">โน้ต: ' + esc(o.note) + '</div>' : '') + '</div>' +
     '<div class="card">' + (items || '<div class="empty">ไม่มีรายการ</div>') + '</div>' +
+    (gifts ? '<div class="card"><div class="row"><b>' + ic('gift') + ' ของแถม</b><span class="muted">ต้นทุน ' + money(giftCost) + '</span></div>' + gifts + '</div>' : '') +
     '<div class="sum">' +
       '<div class="row"><span>ค่าสินค้า</span><span>' + money(o.itemsTotal) + '</span></div>' +
       (o.shipping || o.shipDisc ? '<div class="row"><span>ค่าส่ง' + (o.shipDisc ? ' <span class="muted">(จริง ' + money(o.shipCost) + ' · ร้านช่วย ' + money(o.shipDisc) + ')</span>' : '') + '</span><span>' + money(o.shipping) + '</span></div>' : '') +
