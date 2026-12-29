@@ -707,8 +707,8 @@ function openOrder(id) {
   if (active) {
     if (o.balance > 0) acts += '<button class="btn" type="button" onclick="formPayment(\'' + esc(o.id) + '\')">' + ic('pay') + ' รับเงิน</button>';
     if (pending) acts += '<button class="btn" type="button" onclick="doConfirm(\'' + esc(o.id) + '\')">' + ic('lock') + ' ยืนยัน / ล็อกคิว</button>';
-    if (NEXT_STATUS[o.status] === 'Delivered' && isShipped(o) && !hasTracking(o))
-      acts += '<button class="btn" type="button" onclick="formTracking(\'' + esc(o.id) + '\')">' + ic('truck') + ' ส่งแล้ว + ใส่เลขพัสดุ</button>';
+    if (NEXT_STATUS[o.status] === 'Delivered' && isShipped(o))
+      acts += '<button class="btn" type="button" onclick="formTracking(\'' + esc(o.id) + '\')">' + ic('truck') + (hasTracking(o) ? ' ส่งแล้ว + ใส่ค่าส่ง' : ' ส่งแล้ว + เลขพัสดุ / ค่าส่ง') + '</button>';
     else if (NEXT_STATUS[o.status]) acts += '<button class="btn" type="button" onclick="doStatus(\'' + esc(o.id) + '\',\'' + NEXT_STATUS[o.status] + '\')">' + ic('arrow') + ' ' + esc(STATUS_TH[NEXT_STATUS[o.status]]) + '</button>';
     acts += '<button class="btn sec" type="button" onclick="formReschedule(\'' + esc(o.id) + '\')">' + ic('calendar') + ' เลื่อนวันส่ง</button>';
     acts += '<button class="btn sec" type="button" onclick="formExpense(\'Marketing - Freebie\',\'' + esc(o.id) + '\')">' + ic('gift') + ' แถมของ</button>';
@@ -720,7 +720,7 @@ function openOrder(id) {
     '<div class="card">' + (items || '<div class="empty">ไม่มีรายการ</div>') + '</div>' +
     '<div class="sum">' +
       '<div class="row"><span>ค่าสินค้า</span><span>' + money(o.itemsTotal) + '</span></div>' +
-      (o.shipping ? '<div class="row"><span>ค่าส่ง</span><span>' + money(o.shipping) + '</span></div>' : '') +
+      (o.shipping || o.shipDisc ? '<div class="row"><span>ค่าส่ง' + (o.shipDisc ? ' <span class="muted">(จริง ' + money(o.shipCost) + ' · ร้านช่วย ' + money(o.shipDisc) + ')</span>' : '') + '</span><span>' + money(o.shipping) + '</span></div>' : '') +
       (o.discount ? '<div class="row"><span>ส่วนลด</span><span>-' + money(o.discount) + '</span></div>' : '') +
       '<div class="row"><b>ยอดรวม</b><b>' + money(o.total) + ' ฿</b></div>' +
       '<div class="row muted"><span>' + esc(o.term) + ' · มัดจำที่ต้องได้</span><span>' + money(o.deposit) + '</span></div>' +
@@ -776,6 +776,12 @@ function shippingMessage(o) {
   if (o.trackingUrl) lines.push((c && c.rider ? 'ติดตามไรเดอร์: ' : 'เช็คสถานะ: ') + o.trackingUrl);
   if (c && c.url && c.url.indexOf('{no}') === -1 && o.trackingNo) lines.push('(คัดลอกเลขพัสดุไปวางในหน้าเช็คสถานะ)');
   if (c && c.rider) lines.push('ไรเดอร์กำลังไปส่ง ลิงก์ดูได้ระหว่างทางเท่านั้นนะคะ');
+  if (o.shipSet) {
+    if (o.shipDisc >= o.shipCost && o.shipCost > 0) lines.push('ค่าส่ง ' + money(o.shipCost) + ' บาท ร้านออกให้ทั้งหมด ส่งฟรีค่ะ');
+    else if (o.shipDisc > 0) lines.push('ค่าส่ง ' + money(o.shipCost) + ' บาท ร้านช่วยออกให้ ' + money(o.shipDisc) + ' บาท ลูกค้าจ่าย ' + money(o.shipping) + ' บาท');
+    else if (o.shipCost > 0) lines.push('ค่าส่ง ' + money(o.shipCost) + ' บาท');
+  }
+  if (o.balance > 0) lines.push('ยอดคงเหลือที่ต้องชำระ ' + money(o.balance) + ' บาท');
   lines.push('ขอบคุณที่อุดหนุนค่ะ');
   return lines.join('\n');
 }
@@ -787,16 +793,45 @@ function formTracking(id) {
   var c0 = courierOf(cur);
   var keepUrl = o.trackingUrl && (!c0 || !c0.url || c0.rider) ? o.trackingUrl : '';
   var before = ['Delivered', 'Completed'].indexOf(o.status) === -1;
+  var cost0 = o.shipSet ? o.shipCost : o.shipping, disc0 = o.shipSet ? o.shipDisc : 0;
   TR = { id: id };
-  openSheet('<h2>ใส่เลขพัสดุ / ลิงก์ติดตาม</h2><div class="muted">' + esc(o.customer) + ' · ' + esc(o.id) + ' · ' + esc(o.method) + '</div>' +
+  openSheet('<h2>จัดส่ง: เลขพัสดุ / ค่าส่ง</h2><div class="muted">' + esc(o.customer) + ' · ' + esc(o.id) + ' · ' + esc(o.method) + '</div>' +
     '<label>ส่งกับ</label>' + chipsHtml('trCourier', list, cur, 'onCourier') +
     '<div id="trNoBox"><label>เลขพัสดุ</label><input id="trNo" autocomplete="off" autocapitalize="characters" value="' + esc(o.trackingNo) + '" placeholder="เช่น EF123456789TH"></div>' +
     '<label id="trUrlLabel">ลิงก์ติดตาม</label><input id="trUrl" type="url" inputmode="url" value="' + esc(keepUrl) + '">' +
     '<div class="muted" id="trHint" style="margin-top:4px"></div>' +
+    '<div class="card" style="margin-top:12px"><b>ค่าส่ง</b>' +
+      '<div class="grid2"><div><label>ค่าส่งจริง (บาท)</label><input id="trCost" type="number" inputmode="decimal" min="0" step="any" value="' + esc(cost0) + '" oninput="onShipFee()"></div>' +
+      '<div><label>ร้านช่วยลดให้ (บาท)</label><input id="trDisc" type="number" inputmode="decimal" min="0" step="any" value="' + esc(disc0) + '" oninput="onShipFee()"></div></div>' +
+      '<div class="chips" id="trDiscChips">' +
+        '<button type="button" class="chip" data-k="none" onclick="setShipDisc(\'none\')">ไม่ลด</button>' +
+        '<button type="button" class="chip" data-k="half" onclick="setShipDisc(\'half\')">ช่วยครึ่ง</button>' +
+        '<button type="button" class="chip" data-k="all" onclick="setShipDisc(\'all\')">ส่งฟรี</button></div>' +
+      '<div class="muted" id="trFeeNote" style="margin-top:6px"></div></div>' +
     (before ? '<label style="display:flex;align-items:center;gap:8px;color:var(--text)"><input type="checkbox" id="trDone" checked style="width:22px;min-height:22px"> เปลี่ยนสถานะเป็น "ส่งแล้ว"</label>' : '') +
     '<button class="btn" type="button" onclick="saveTracking()">บันทึก</button>' +
-    (before ? '<button class="btn sec" type="button" onclick="doStatus(\'' + esc(id) + '\',\'Delivered\')">ส่งแล้ว ไม่มีเลขพัสดุ</button>' : ''));
-  onCourier();
+    (before ? '<button class="btn sec" type="button" onclick="saveTracking(true)">ส่งแล้ว ไม่มีเลขพัสดุ</button>' : ''));
+  onCourier(); onShipFee();
+}
+function shipNums() {
+  var cost = Math.max(0, num($('trCost').value)), disc = Math.max(0, num($('trDisc').value));
+  return { cost: cost, disc: disc, fee: Math.max(0, cost - disc), blank: String($('trCost').value).trim() === '' };
+}
+function setShipDisc(k) {
+  var cost = Math.max(0, num($('trCost').value));
+  $('trDisc').value = k === 'all' ? cost : k === 'half' ? Math.round(cost / 2 * 100) / 100 : 0;
+  onShipFee();
+}
+function onShipFee() {
+  var o = findOrder(TR.id); if (!o || !$('trCost')) return;
+  var s = shipNums(), k = s.disc === 0 ? 'none' : s.cost > 0 && s.disc === s.cost ? 'all' : s.cost > 0 && Math.abs(s.disc - s.cost / 2) < 0.01 ? 'half' : '';
+  [].forEach.call($('trDiscChips').children, function (b) { b.classList.toggle('on', b.getAttribute('data-k') === k); });
+  if (s.blank) { $('trFeeNote').textContent = 'ยังไม่รู้ค่าส่ง เว้นว่างไว้ก่อนได้'; return; }
+  if (s.disc > s.cost) { $('trFeeNote').innerHTML = '<span class="warn">ส่วนลดมากกว่าค่าส่งไม่ได้</span>'; return; }
+  var total = o.total - o.shipping + s.fee, bal = Math.round((total - o.paid) * 100) / 100;
+  $('trFeeNote').innerHTML = 'ลูกค้าจ่ายค่าส่ง <b>' + money(s.fee) + ' ฿</b> · ยอดรวม ' + money(total) + ' ฿<br>' +
+    (bal > 0 ? '<span class="warn">ค้างชำระ ' + money(bal) + ' ฿</span>' : bal < 0 ? '<span class="warn">ลูกค้าจ่ายเกิน ต้องคืน ' + money(-bal) + ' ฿</span>' : '<span class="ok">จ่ายครบแล้ว</span>') +
+    (s.disc > 0 ? '<br>ร้านช่วย ' + money(s.disc) + ' ฿ นับเป็นค่าการตลาด (จัดโปร)' : '');
 }
 function onCourier() {
   var c = courierOf($('trCourier').value) || {};
@@ -806,15 +841,20 @@ function onCourier() {
     c.url && c.url.indexOf('{no}') !== -1 ? 'ใส่แค่เลขพัสดุ ระบบสร้างลิงก์เช็คสถานะให้เอง' :
     c.url ? 'หน้าเช็คสถานะของ ' + c.name + ' ลูกค้าต้องวางเลขพัสดุเอง (ข้อความจะบอกให้)' : 'ใส่เลขพัสดุ และ/หรือ ลิงก์ติดตาม';
 }
-function saveTracking() {
+function saveTracking(noTrack) {
   var courier = $('trCourier').value, c = courierOf(courier) || {};
   var no = c.rider ? '' : $('trNo').value.trim(), url = $('trUrl').value.trim();
-  if (!no && !url) { alert(c.rider ? 'กรุณาวางลิงก์ติดตามไรเดอร์' : 'กรุณาใส่เลขพัสดุ หรือวางลิงก์ติดตาม'); return; }
-  if (url && !/^https?:\/\//i.test(url)) { alert('ลิงก์ต้องขึ้นต้นด้วย http:// หรือ https://'); return; }
+  if (!noTrack && !no && !url) { alert(c.rider ? 'กรุณาวางลิงก์ติดตามไรเดอร์' : 'กรุณาใส่เลขพัสดุ หรือวางลิงก์ติดตาม'); return; }
+  if (!noTrack && url && !/^https?:\/\//i.test(url)) { alert('ลิงก์ต้องขึ้นต้นด้วย http:// หรือ https://'); return; }
+  var s = shipNums();
+  if (s.disc > s.cost) { alert('ส่วนลดค่าส่งมากกว่าค่าส่งไม่ได้'); return; }
   store('mjr_last_courier', courier);
   busy(true);
-  call('setTracking', TR.id, { courier: courier, trackingNo: no, url: url, markDelivered: $('trDone') ? $('trDone').checked : false }).then(function (res) {
+  call('setTracking', TR.id, { courier: courier, trackingNo: no, url: url, noTracking: !!noTrack,
+    shipCost: s.blank ? '' : s.cost, shipDiscount: s.disc,
+    markDelivered: noTrack ? true : $('trDone') ? $('trDone').checked : false }).then(function (res) {
     busy(false); upsertOrder(res.order); render(); openOrder(TR.id); toast('บันทึกแล้ว กดคัดลอกข้อความส่งลูกค้าได้เลย', 3000); stockNotice(res);
+    var keep = TR.id; load(true).then(function () { if ($('sheet').style.display === 'block') openOrder(keep); });
   }).catch(fail);
 }
 
