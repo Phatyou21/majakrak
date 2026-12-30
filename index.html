@@ -1649,7 +1649,7 @@ function stkRow(i) {
   var st = stkState(i), n = stkDays(i.expiry), sub = [];
   sub.push('<small>จุดสั่ง ' + money(i.reorder) + ' ' + esc(i.unit) + (i.reserved > 0 ? ' · จองแล้ว ' + money(i.reserved) : '') + '</small>');
   if (st === 'short') sub.push('<small class="r">ขาดให้ออเดอร์ ' + money(Math.ceil(-i.free)) + ' ' + esc(i.unit) + '</small>');
-  else if (i.reserved > 0) sub.push('<small class="' + (st === 'low' ? 'w' : '') + '">ว่างใช้ได้ ' + money(i.free) + ' ' + esc(i.unit) + '</small>');
+  else if (i.reserved > 0 || i.pool) sub.push('<small class="' + (st === 'low' ? 'w' : '') + '">ว่างใช้ได้ ' + money(i.free) + ' ' + esc(i.unit) + (i.pool ? ' (รวมสีอื่น)' : '') + '</small>');
   if (n !== null && n <= 7) sub.push('<small class="e">' + (n < 0 ? 'หมดอายุแล้ว ' : 'หมดอายุ ') + thDate(i.expiry) + (n >= 0 ? ' (อีก ' + n + ' วัน)' : '') + '</small>');
   return '<div class="st-row" onclick="stkOpen(\'' + esc(i.id) + '\')">' + ingThumb(i) + '<div class="grow"><div class="nm"><span>' + esc(i.name) + '</span></div>' + sub.join('') + '</div>' +
     '<div class="q"><b>' + money(i.onHand) + '<u>' + esc(i.unit) + '</u></b>' + stkBadge(i) + '</div>' + ic('right') + '</div>';
@@ -1726,6 +1726,7 @@ function stkOpen(id) {
     '<div class="sd-stats"><div><b>' + money(i.onHand) + '</b>คงเหลือ</div><div><b>' + money(i.reserved) + '</b>จองแล้ว</div>' +
     '<div class="' + (i.free < 0 ? 'r' : '') + '"><b>' + money(i.free) + '</b>ว่างใช้ได้</div><div><b>' + money(i.reorder) + '</b>จุดสั่ง</div></div>' +
     '<div class="muted" style="text-align:right;margin:-6px 2px 6px;font-size:12px">หน่วย: ' + esc(i.unit) + '</div>' +
+    (i.pool ? '<div class="sm-note" style="margin:0 2px 8px">ใช้แทนกันได้กับ ' + esc(i.pool.filter(function (x) { return x !== i.id; }).map(function (x) { var o = ingById(x); return o ? o.name : x; }).join(', ')) + ' · "ว่างใช้ได้" นับรวมกัน ตัดสต็อกจากตัวในสูตรก่อน</div>' : '') +
     '<div class="sd-info"><span>ราคาล่าสุด</span><b>' + money(i.unitCost) + ' ฿/' + esc(i.unit) + '</b></div>' +
     (i.expiry ? '<div class="sd-info"><span>หมดอายุ</span><b class="' + (n !== null && n <= 7 ? 'bad' : '') + '">' + thDate(i.expiry) + (n !== null && n >= 0 ? ' (อีก ' + n + ' วัน)' : ' (หมดแล้ว)') + '</b></div>' : '') +
     (st === 'short' ? '<div class="sd-info"><span>ต้องซื้อเพิ่มอย่างน้อย</span><b class="bad">' + money(Math.ceil(-i.free)) + ' ' + esc(i.unit) + '</b></div>' : '') +
@@ -1905,37 +1906,50 @@ function sumProdSheet() {
   }).join('') : '<div class="empty">ยังไม่มีสินค้า</div>') + '<div class="sm-note">กำไร % = (ราคา − ต้นทุนปัจจุบัน) ÷ ราคา · ต่ำกว่า 40% แสดงสีเหลือง</div></div>');
 }
 function sumTaxVals() {
-  var tx = (S.dash && S.dash.tax) || {};
-  var tv = function (pre) { var k = Object.keys(tx).filter(function (k2) { return k2.indexOf(pre) === 0; })[0]; return k ? tx[k] : 0; };
-  return { yr: num(tx['Tax year']), h1: num(tv('Cash income, Jan')), fy: num(tv('Cash income, full')), th: num(tv('VAT registration')), share: num(tv('Share of VAT')),
-    dep: num(tv('Orders waiting')), low: num(tv('Ingredients LOW')) };
+  // tax year = year of the month picked; income and deductions add up that year's month rows
+  var tx = (S.dash && S.dash.tax) || {}, ms = (S.dash && S.dash.months) || {}, yr = +finYm().slice(0, 4);
+  var th = num(Object.keys(tx).filter(function (k) { return k.indexOf('VAT registration') === 0; }).map(function (k) { return tx[k]; })[0]) || 1800000;
+  var v = { yr: yr, h1: 0, fy: 0, flat: 0, bill: 0, th: th, n: 0 };
+  Object.keys(ms).forEach(function (k) {
+    if (+k.slice(0, 4) !== yr) return;
+    var m = ms[k], c = num(m.Actual_Cash_In);
+    v.n += 1; v.fy += c; if (+k.slice(5, 7) <= 6) v.h1 += c;
+    v.flat += num(m.Tax_Expense_Flat_60); v.bill += num(m.Tax_Expense_Actual_Bills);
+  });
+  v.share = th ? v.fy / th : 0;
+  return v;
 }
+function sumPct(x) { var p = x * 100; return (p > 0 && p < 1 ? p.toFixed(2) : p.toFixed(1)) + '%'; }
 function sumTax() {
-  var m0 = finMonth(), m = m0 || {}, v = sumTaxVals(), flat = num(m.Tax_Expense_Flat_60), bill = num(m.Tax_Expense_Actual_Bills);
+  var m0 = finMonth(), m = m0 || {}, v = sumTaxVals(), flat = num(m.Tax_Expense_Flat_60), bill = num(m.Tax_Expense_Actual_Bills), by = v.yr + 543;
   var h = '<div class="sm-c"><h3>' + smIc('calc') + 'ภาษี <small class="muted" style="font-weight:400">(ช่วยคำนวณเบื้องต้น)</small></h3>' +
     (m0 ? '' : '<div class="sm-note" style="margin:0 0 6px">ยังไม่มีข้อมูล' + esc(finLab()) + 'ในชีท</div>') +
+    '<div class="sm-sub" style="margin-top:0">' + esc(finLab().trim() || 'เดือนนี้') + '</div>' +
     '<div class="sm-r"><span>หักเหมา 60% ของเงินเข้า</span><b>' + sumB(flat) + '</b></div>' +
     '<div class="sm-r"><span>หักตามบิลจริง</span><b>' + sumB(bill) + '</b></div>' +
-    (flat || bill ? '<div class="sm-tip">' + smIc('bulb') + '<span>วิธีที่หักได้มากกว่า : <b>' + (bill >= flat ? 'ใช้ใบเสร็จจริง' : 'หักเหมา 60%') + '</b></span></div>' : '') +
-    '<div class="sm-sub">ข้อมูลประกอบอื่น ๆ' + (v.yr ? ' <small class="muted" style="font-weight:400">· ปีภาษี ' + (v.yr + 543) + '</small>' : '') + '</div>' +
+    '<div class="sm-sub">ทั้งปีภาษี ' + by + ' <small class="muted" style="font-weight:400">· ม.ค.–ธ.ค. ' + by + '</small></div>' +
     '<div class="sm-r s"><span>เงินได้ ม.ค.–มิ.ย. (ภ.ง.ด.94)</span><b>' + money(v.h1) + '</b></div>' +
     '<div class="sm-r s"><span>เงินได้ทั้งปี (ภ.ง.ด.90)</span><b>' + money(v.fy) + '</b></div>' +
+    '<div class="sm-r s"><span>หักเหมา 60% ทั้งปี</span><b>' + money(v.flat) + '</b></div>' +
+    '<div class="sm-r s"><span>หักตามบิลจริงทั้งปี</span><b>' + money(v.bill) + '</b></div>' +
+    (v.flat || v.bill ? '<div class="sm-tip">' + smIc('bulb') + '<span>ปีนี้วิธีที่หักได้มากกว่า : <b>' + (v.bill > v.flat ? 'ใช้ใบเสร็จจริง' : 'หักเหมา 60%') + '</b></span></div>' : '') +
     '<div class="sm-r s"><span>เกณฑ์รายได้สำหรับจด VAT</span><b>' + money(v.th) + '</b></div>' +
-    '<div class="sm-r s"><span>ใช้ไปแล้ว</span><b>' + (v.share * 100).toFixed(1) + '%</b></div>' +
-    '<div class="sm-r s"><span>ออเดอร์รอมัดจำ</span><b>' + v.dep + ' รายการ</b></div>' +
-    '<div class="sm-r s"><span>วัตถุดิบใกล้หมด</span><b>' + v.low + ' รายการ</b></div>' +
+    '<div class="sm-r s"><span>ใช้ไปแล้ว</span><b>' + sumPct(v.share) + '</b></div>' +
     '<div class="sm-note">เป็นตัวช่วยคำนวณเบื้องต้นเท่านั้น ควรตรวจกับสรรพากรหรือนักบัญชี</div></div>';
   return h + '<button class="btn sm-soft" type="button" onclick="sumTaxSheet()">ดูรายละเอียดทั้งหมด ›</button>';
 }
 function sumTaxSheet() {
-  var m = finMonth() || {}, v = sumTaxVals();
-  openSheet('<h2>ภาษี' + (v.yr ? ' ปี ' + (v.yr + 543) : '') + '</h2><div class="card">' +
+  var m = finMonth() || {}, v = sumTaxVals(), by = v.yr + 543;
+  openSheet('<h2>ภาษี ปี ' + by + '</h2><div class="card">' +
     '<div class="sm-kv"><span>หักเหมา 60% ของเงินเข้า' + esc(finLab()) + '<small>ไม่ต้องใช้ใบเสร็จ</small></span><b>' + money(m.Tax_Expense_Flat_60) + ' ฿</b></div>' +
-    '<div class="sm-kv"><span>หักตามบิลจริง' + esc(finLab()) + '<small>ต้องเก็บใบเสร็จ / บิลที่ติ๊ก "ใช้หักภาษี"</small></span><b>' + money(m.Tax_Expense_Actual_Bills) + ' ฿</b></div>' +
-    '<div class="sm-kv"><span>เงินได้ครึ่งปีแรก<small>ยื่น ภ.ง.ด.94 ภายในก.ย.</small></span><b>' + money(v.h1) + ' ฿</b></div>' +
-    '<div class="sm-kv"><span>เงินได้ทั้งปี<small>ยื่น ภ.ง.ด.90 ภายในมี.ค. ปีถัดไป</small></span><b>' + money(v.fy) + ' ฿</b></div></div>' +
+    '<div class="sm-kv"><span>หักตามบิลจริง' + esc(finLab()) + '<small>ต้องเก็บใบเสร็จ / บิลที่ติ๊ก "ใช้หักภาษี"</small></span><b>' + money(m.Tax_Expense_Actual_Bills) + ' ฿</b></div></div>' +
+    '<div class="card"><b>ทั้งปี ' + by + '</b>' +
+    '<div class="sm-kv"><span>เงินได้ครึ่งปีแรก (ม.ค.–มิ.ย.)<small>ยื่น ภ.ง.ด.94 ภายในก.ย. ' + by + '</small></span><b>' + money(v.h1) + ' ฿</b></div>' +
+    '<div class="sm-kv"><span>เงินได้ทั้งปี<small>ยื่น ภ.ง.ด.90 ภายในมี.ค. ' + (by + 1) + '</small></span><b>' + money(v.fy) + ' ฿</b></div>' +
+    '<div class="sm-kv"><span>หักเหมา 60% ทั้งปี<small>ไม่ต้องใช้ใบเสร็จ</small></span><b>' + money(v.flat) + ' ฿</b></div>' +
+    '<div class="sm-kv"><span>หักตามบิลจริงทั้งปี<small>ใช้วิธีที่หักได้มากกว่า</small></span><b>' + money(v.bill) + ' ฿</b></div></div>' +
     '<div class="card"><b>เกณฑ์ต้องจด VAT</b><div class="sm-vat"><i style="width:' + Math.min(100, v.share * 100) + '%"></i></div>' +
-    '<div class="row muted" style="font-size:13px"><span>ใช้ไปแล้ว ' + (v.share * 100).toFixed(1) + '%</span><span>' + money(v.th) + ' ฿/ปี</span></div>' +
+    '<div class="row muted" style="font-size:13px"><span>ใช้ไปแล้ว ' + sumPct(v.share) + '</span><span>' + money(v.th) + ' ฿/ปี</span></div>' +
     '<div class="sm-note">ถ้าเงินได้ทั้งปีเกินเกณฑ์ ต้องจดทะเบียนภาษีมูลค่าเพิ่ม</div></div>' +
     '<div class="sm-note" style="text-align:center">เป็นตัวช่วยคำนวณเบื้องต้นเท่านั้น ควรตรวจกับสรรพากรหรือนักบัญชี</div>');
 }
