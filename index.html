@@ -517,6 +517,164 @@
   .fin-bot > div.outbox { background: var(--bad-bg); }
   .fin-bot > div.outbox b { color: var(--bad); }
   .fin-bot .pf-badge { margin-left: 4px; font-size: 10px; padding: 3px 6px; }
+  .sm-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: 4px 2px 12px; }
+  .sm-top h1 { margin: 0; font-size: 28px; color: var(--brown); line-height: 1.2; }
+  .sm-top .muted { font-size: 13.5px; }
+  .sm-calbtn { width: 50px; height: 50px; border-radius: 16px; border: 0; background: #F3E1CC; color: var(--brown); display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
+  .sm-calbtn .icon { width: 26px; height: 26px; }
+  .sm-mpill { display: flex; align-items: center; background: #fff; border-radius: 999px; box-shadow: 0 2px 8px rgba(107,66,38,.08); padding: 4px; margin-bottom: 12px; }
+  .sm-mpill button { width: 42px; height: 42px; border: 0; background: none; color: var(--brown); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .sm-mpill .m { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 700; color: var(--text); cursor: pointer; }
+  .sm-mpill .m .icon { width: 20px; height: 20px; color: var(--brown); }
+  .sm-mpill .m small { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+  .sm-pills { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+  .sm-pills button { font: inherit; font-size: 15px; font-weight: 600; height: 44px; border: 0; border-radius: 999px; background: #F3E1CC; color: var(--brown); cursor: pointer; }
+  .sm-pills button.on { background: var(--brown); color: #fff; box-shadow: 0 3px 8px rgba(107,66,38,.25); }
+  .sm-hero2 { position: relative; overflow: hidden; border-radius: 22px; padding: 16px 16px 16px; margin-bottom: 12px; min-height: 132px;
+    background: linear-gradient(120deg, #FCEBD9 0%, #F8DEC6 100%); box-shadow: 0 2px 10px rgba(107,66,38,.08); }
+  .sm-hero2 .lab { font-size: 17px; font-weight: 700; color: var(--brown); position: relative; z-index: 1; }
+  .sm-hero2 .big { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; z-index: 1; max-width: 72%; }
+  .sm-hero2 .big b { font-size: 42px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--ok); }
+  .sm-hero2 .big b.neg { color: var(--bad); } .sm-hero2 .big b.zero { color: var(--muted); }
+  .sm-hero2 .ok-pill { display: inline-flex; align-items: center; gap: 3px; background: var(--ok); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .sm-hero2 .ok-pill.neg { background: var(--bad); } .sm-hero2 .ok-pill.zero { background: #9A8B7E; }
+  .sm-hero2 .ok-pill .icon { width: 14px; height: 14px; stroke-width: 3; }
+  .sm-hero2 .sub { font-size: 14px; color: var(--brown); position: relative; z-index: 1; margin-top: 2px; }
+  .sm-hero2 .sm-chef { position: absolute; right: -14px; bottom: -6px; width: 128px; height: 114px; background-size: contain !important; background-repeat: no-repeat; background-position: bottom right; }
+  .sm-hero2 .hrt { position: absolute; color: #E8A27A; font-size: 14px; z-index: 0; }
+  .sm-c { background: #FFFBF6; border-radius: 20px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(107,66,38,.07); }
+  .sm-c h3 { margin: 0 0 8px; font-size: 16.5px; display: flex; align-items: center; gap: 8px; color: var(--text); }
+  .sm-c h3 .em { font-size: 22px; line-height: 1; }
+  .sm-c h3 a { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--brown); cursor: pointer; }
+  .sm-r { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 5px 0; font-size: 16px; color: var(--text); }
+  .sm-r b { font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sm-r b.pos { color: var(--ok); } .sm-r b.neg { color: var(--bad); } .sm-r b.warn { color: #DD7A12; }
+  .sm-r.link { cursor: pointer; } .sm-r.link b::after { content: ' ›'; color: var(--muted); font-weight: 400; }
+  .sm-r small { display: block; font-size: 12px; color: var(--muted); }
+  .sm-net { display: flex; justify-content: space-between; align-items: center; background: #E6F2E6; border-radius: 14px; padding: 10px 14px; margin: 8px -6px 0; }
+  .sm-net span { font-size: 18px; font-weight: 700; color: var(--ok); } .sm-net b { font-size: 26px; color: var(--ok); font-variant-numeric: tabular-nums; }
+  .sm-net.neg { background: var(--bad-bg); } .sm-net.neg span, .sm-net.neg b { color: var(--bad); }
+  .sm-strip { display: flex; align-items: center; gap: 10px; background: #F5E4D0; border-radius: 16px; padding: 10px 14px; margin-bottom: 12px; font-size: 15px; color: var(--brown); cursor: pointer; }
+  .sm-strip .em { font-size: 22px; } .sm-strip b { font-size: 17px; margin-left: 4px; } .sm-strip small { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .sm-bars { display: flex; gap: 10px; align-items: stretch; margin-top: 6px; }
+  .sm-bars .col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+  .sm-bars .up, .sm-bars .dn { width: 100%; display: flex; flex-direction: column; align-items: center; }
+  .sm-bars .up { justify-content: flex-end; } .sm-bars .dn { justify-content: flex-start; border-top: 1.5px solid #E2CDB8; }
+  .sm-bars i { display: block; width: 80%; max-width: 76px; border-radius: 8px 8px 0 0; background: #EDCDAA; }
+  .sm-bars .col.on i { background: #8A5534; }
+  .sm-bars .dn i { border-radius: 0 0 8px 8px; background: #F2B8B0; } .sm-bars .col.on .dn i { background: var(--bad); }
+  .sm-bars em { font-style: normal; font-size: 14px; font-weight: 700; color: var(--brown); margin: 2px 0; white-space: nowrap; }
+  .sm-bars .dn em { color: var(--bad); }
+  .sm-bars span { font-size: 12.5px; color: var(--muted); margin-top: 5px; white-space: nowrap; }
+  .sm-bars .col.on span { color: var(--brown); font-weight: 700; }
+  .sm-donut { display: flex; align-items: center; gap: 14px; }
+  .sm-donut .ring { width: 136px; height: 136px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; }
+  .sm-donut .hole { width: 96px; height: 96px; border-radius: 50%; background: #FFFBF6; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .sm-donut .hole b { font-size: 22px; color: var(--text); line-height: 1.1; } .sm-donut .hole small { font-size: 10.5px; color: var(--muted); line-height: 1.25; }
+  .sm-donut .leg { flex: 1; min-width: 0; }
+  .sm-donut .leg div { display: flex; align-items: center; gap: 7px; font-size: 13.5px; padding: 3px 0; }
+  .sm-donut .leg i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .sm-donut .leg span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sm-donut .leg b { font-variant-numeric: tabular-nums; }
+  .sm-tot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #EEDFD0; margin-top: 10px; padding-top: 10px; font-size: 16px; font-weight: 700; }
+  .sm-tot b { font-size: 24px; }
+  .sm-li { display: flex; align-items: center; gap: 12px; padding: 9px 0; } .sm-li + .sm-li { border-top: 1px solid #F0E4D7; }
+  .sm-li .th { width: 50px; height: 50px; border-radius: 12px; background: #F6E6D3; display: flex; align-items: center; justify-content: center; font-size: 26px; flex: none; }
+  .sm-li .grow { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 600; }
+  .sm-li .grow small { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sm-li .sm-rc { flex: none; font-size: 13px; font-weight: 600; color: var(--brown); background: #F3E1CC; border-radius: 999px; padding: 4px 10px; text-decoration: none; }
+  .sm-li .val { font-weight: 700; font-size: 15.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sm-li .rk { width: 24px; height: 24px; border-radius: 50%; background: #F3E1CC; color: var(--brown); font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+  .sm-li .rk.r1 { background: #F7D774; color: #7A5600; } .sm-li .rk.r2 { background: #E3E3E3; color: #555; } .sm-li .rk.r3 { background: #EBC3A0; color: #7A4520; }
+  .sm-li .bar { height: 6px; background: #F1E4D6; border-radius: 99px; margin-top: 6px; overflow: hidden; } .sm-li .bar i { display: block; height: 100%; background: #C98B5B; border-radius: 99px; }
+  .btn.sm-soft { background: #F5E4D0; color: var(--brown); border-color: transparent; font-weight: 600; }
+  .sm-tip { display: flex; gap: 10px; align-items: center; background: #FFF4DA; border-radius: 14px; padding: 10px 12px; margin-top: 8px; font-size: 14.5px; color: var(--text); }
+  .sm-tip .em { font-size: 24px; } .sm-tip b { color: var(--brown); }
+  .sm-sub { font-size: 14.5px; font-weight: 700; margin: 12px 0 2px; }
+  .sm-r.s { font-size: 13.5px; padding: 3px 0; color: var(--muted); } .sm-r.s b { font-size: 14px; color: var(--text); }
+  .sm-mgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sm-mgrid button { font: inherit; font-size: 14px; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--text); cursor: pointer; }
+  .sm-mgrid button.on { background: var(--brown); color: #fff; border-color: var(--brown); font-weight: 700; }
+  .sm-mgrid button.nd { color: #C4B6A8; }
+  .sm-mbar { display: flex; align-items: center; gap: 8px; margin: 2px 0 12px; }
+  .sm-mbar h2 { flex: 1; text-align: center; margin: 0; font-size: 18px; }
+  .sm-mbar .cal-nav { width: 40px; height: 38px; }
+  .sm-tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: #EFE4D8; border-radius: 14px; padding: 4px; gap: 4px; margin-bottom: 14px; }
+  .sm-tabs button { font: inherit; font-size: 14.5px; border: 0; background: none; border-radius: 10px; height: 40px; color: var(--muted); cursor: pointer; }
+  .sm-tabs button.on { background: #fff; color: var(--brown); font-weight: 700; box-shadow: 0 1px 3px rgba(60,35,20,.12); }
+  .sm-seg { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin-bottom: 10px; }
+  .sm-seg button { font: inherit; font-size: 13.5px; border: 0; background: none; border-radius: 999px; padding: 6px 14px; color: var(--muted); cursor: pointer; }
+  .sm-seg button.on { background: var(--brown); color: #fff; font-weight: 600; }
+  .sm-hero { background: #F8F0E7; border: 1px solid #DCC8B5; border-radius: 18px; padding: 16px; margin-bottom: 12px; }
+  .sm-hero .lab { font-size: 13.5px; color: var(--muted); }
+  .sm-hero .big { display: flex; align-items: center; gap: 10px; margin: 2px 0; }
+  .sm-hero .big b { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .sm-hero .sub { font-size: 12.5px; color: var(--muted); }
+  .sm-hero .sub b { color: var(--text); }
+  .sm-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .sm-card h3 { margin: 0 0 10px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  .sm-card h3 .icon { width: 18px; height: 18px; color: var(--brown); }
+  .sm-card h3 small { margin-left: auto; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+  .sm-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm-three > div { min-width: 0; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+  .sm-three > div + div { border-left: 1px solid var(--line); padding-left: 10px; }
+  .sm-three b { display: block; font-size: 19px; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; margin-top: 2px; }
+  .sm-three b.ok { color: var(--ok); } .sm-three b.warn { color: var(--warn); }
+  .sm-wf > div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 14.5px; }
+  .sm-wf > div + div { border-top: 1px dashed var(--line); }
+  .sm-wf b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sm-wf .op { display: inline-block; width: 18px; color: var(--muted); font-weight: 700; }
+  .sm-wf .neg { color: var(--bad); } .sm-wf .pos { color: var(--ok); }
+  .sm-wf .tot { border-top: 2px solid var(--text) !important; font-weight: 700; font-size: 16px; padding-top: 9px; }
+  .sm-wf small { display: block; color: var(--muted); font-size: 12px; }
+  .sm-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+  .sm-chart { display: flex; gap: 6px; align-items: stretch; }
+  .sm-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; cursor: pointer; border-radius: 10px; padding: 4px 0 2px; }
+  .sm-col.on { background: #F5EDE4; }
+  .sm-col .up, .sm-col .dn { width: 100%; display: flex; flex-direction: column; align-items: center; }
+  .sm-col .up { justify-content: flex-end; } .sm-col .dn { justify-content: flex-start; border-top: 1.5px solid #CDBBA9; }
+  .sm-col i { display: block; width: 58%; max-width: 30px; border-radius: 6px 6px 0 0; background: var(--ok); }
+  .sm-col .dn i { border-radius: 0 0 6px 6px; background: var(--bad); }
+  .sm-col.on i { box-shadow: 0 0 0 2px rgba(107,66,38,.35); }
+  .sm-col em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--text); white-space: nowrap; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .sm-col span { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .sm-col.on span { color: var(--brown); font-weight: 700; }
+  .sm-pair { display: flex; gap: 3px; align-items: flex-end; justify-content: center; width: 100%; height: 110px; }
+  .sm-pair i { width: 34%; max-width: 16px; border-radius: 5px 5px 0 0; }
+  .sm-pair i.in { background: var(--ok); } .sm-pair i.out { background: #D98B6A; }
+  .sm-leg { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); margin-top: 8px; justify-content: center; }
+  .sm-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .sm-hbar { padding: 7px 0; }
+  .sm-hbar .row1 { display: flex; justify-content: space-between; font-size: 14.5px; }
+  .sm-hbar .row1 b { font-variant-numeric: tabular-nums; }
+  .sm-hbar .track { height: 8px; background: #F2E9DF; border-radius: 99px; margin-top: 5px; overflow: hidden; }
+  .sm-hbar .track i { display: block; height: 100%; background: #7B52C9; border-radius: 99px; }
+  .sm-hbar.disc .track i { background: #B08968; }
+  .sm-ex { display: flex; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .sm-ex .ic { width: 36px; height: 36px; border-radius: 10px; background: #F0EAFB; color: #7B52C9; display: flex; align-items: center; justify-content: center; flex: none; }
+  .sm-ex .ic .icon { width: 18px; height: 18px; }
+  .sm-ex .grow { flex: 1; min-width: 0; font-size: 14px; } .sm-ex .grow small { display: block; color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sm-ex b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sm-more { display: block; text-align: center; color: var(--brown); font-weight: 600; font-size: 14px; padding: 10px 0 2px; border-top: 1px solid var(--line); cursor: pointer; }
+  .sm-prod { padding: 12px 0; } .sm-prod + .sm-prod { border-top: 1px solid var(--line); }
+  .sm-prod .t { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .sm-prod .t b { font-size: 15px; }
+  .sm-prod .mg { font-size: 13px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); white-space: nowrap; }
+  .sm-prod .mg.lo { background: var(--warn-bg); color: var(--warn); }
+  .sm-prod .d { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .sm-prod .sold { font-size: 13px; margin-top: 4px; color: var(--brown); font-weight: 600; }
+  .sm-prod .sold.z { color: var(--muted); font-weight: 400; }
+  .sm-prod .track { height: 6px; background: #F2E9DF; border-radius: 99px; margin-top: 7px; overflow: hidden; }
+  .sm-prod .track i { display: block; height: 100%; background: var(--ok); border-radius: 99px; }
+  .sm-prod .mg.lo + .track i, .sm-prod .track.lo i { background: #D69E2E; }
+  .sm-opt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sm-opt > div { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: 13px; color: var(--muted); position: relative; }
+  .sm-opt > div b { display: block; font-size: 20px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .sm-opt > div.win { border-color: var(--ok); background: var(--ok-bg); }
+  .sm-opt > div.win::after { content: 'คุ้มกว่า ✓'; position: absolute; top: -10px; right: 10px; background: var(--ok); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .sm-kv { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; font-size: 14.5px; } .sm-kv + .sm-kv { border-top: 1px solid var(--line); }
+  .sm-kv small { display: block; color: var(--muted); font-size: 12px; } .sm-kv b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sm-vat { height: 12px; background: #F2E9DF; border-radius: 99px; overflow: hidden; margin: 8px 0 6px; }
+  .sm-vat i { display: block; height: 100%; background: var(--brown); border-radius: 99px; min-width: 3px; }
   .cumh { background: #F8F0E7; border: 1px solid #DCC8B5; border-radius: 16px; padding: 14px; margin-bottom: 12px; cursor: pointer; }
   .cumh .meta { font-size: 12px; color: var(--muted); }
   .cumh .big { display: flex; align-items: center; gap: 8px; margin: 4px 0 2px; }
@@ -579,7 +737,7 @@
   .splash .logo { width: 96px; height: 96px; border-radius: 24px; box-shadow: var(--shadow); }
   /* Loading screen: the whisking chef (animated WebP, embedded) */
   .loader { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 64px 0; color: var(--brown); }
-  .loader .chef { width: 150px; height: 134px; background: url('loading-chef.webp') center / contain no-repeat; }
+  .loader .chef, .sm-chef { width: 150px; height: 134px; background: url('loading-chef.webp') center / contain no-repeat; }
   .loader b { font-size: 15px; font-weight: 600; letter-spacing: .6px; }
 </style>
 </head>
@@ -1174,7 +1332,7 @@ function calPick(d) {
   openSheet('<h2>' + (d === S.today ? 'วันนี้ · ' : '') + thDate(d) + ' ' + (+d.slice(0, 4) + 543) + '</h2>' +
     '<div class="muted" style="margin-bottom:10px">' + (list.length ? list.length + ' กิจกรรม' : '') + '</div>' + dayActivityHtml(list));
 }
-function renderCal() { if ($('cal')) $('cal').innerHTML = calendarHtml(); if ($('finm')) $('finm').innerHTML = finCardHtml(); }
+function renderCal() { if (VIEW === 'summary') { render(); return; } if ($('cal')) $('cal').innerHTML = calendarHtml(); if ($('finm')) $('finm').innerHTML = finCardHtml(); }
 function calEvents(ym) {
   if (CAL.cache[ym]) return CAL.cache[ym];
   if (!CAL.loading[ym]) {
@@ -1251,7 +1409,7 @@ function finOwed() {
 }
 function finCardHtml() {
   var m = finMonth(), fd = finData(), head = '<div class="sec-head"><h2>การเงิน' + esc(finLab()) + '</h2>' +
-    (finIsNow() ? '<button class="sec-link" type="button" onclick="go(\'summary\')">ดูรายละเอียด ›</button>' : '') + '</div>';
+    '<button class="sec-link" type="button" onclick="SUM.tab=\'ov\';SUM.scope=\'m\';go(\'summary\')">ดูรายละเอียด ›</button></div>';
   if (!m) return head + '<div class="card"><div class="empty">ยังไม่มีข้อมูลเดือนนี้ในชีท</div></div>';
   var mk = fd ? marketingTotals(m, fd.expenses).all : null, owed = finOwed();
   return head + '<div class="card fin"><div class="fin-top">' +
@@ -1259,7 +1417,7 @@ function finCardHtml() {
     '<div onclick="showCashDetail()"><div class="fin-lab"><span class="ok">' + ic('check') + '</span>รับแล้ว</div><div class="fin-val ok">' + money(m.Actual_Cash_In) + '<small>฿</small></div></div>' +
     '<div onclick="ORDER_FILTER=\'owed\';go(\'orders\')"><div class="fin-lab"><span class="warn">' + ic('clock') + '</span>ค้างรับ</div><div class="fin-val warn">' + money(owed) + '<small>฿</small></div></div>' +
     '</div><div class="fin-bot">' +
-    '<div onclick="' + (finIsNow() ? 'go(\'summary\')' : '') + '"><div class="fin-lab">' + ic('chart') + 'กำไรสุทธิ</div><b class="pf-v ' + profitCls(m.Net_Profit) + '">' + profitTxt(m.Net_Profit) + '</b>' + profitBadge(m.Net_Profit) + '</div>' +
+    '<div onclick="SUM.tab=\'ov\';SUM.scope=\'m\';go(\'summary\')"><div class="fin-lab">' + ic('chart') + 'กำไรสุทธิ</div><b class="pf-v ' + profitCls(m.Net_Profit) + '">' + profitTxt(m.Net_Profit) + '</b>' + profitBadge(m.Net_Profit) + '</div>' +
     '<div class="outbox" onclick="showPurchaseDetail()"><div class="fin-lab">' + ic('cart') + 'ซื้อของเข้า</div><b>' + (num(m.Ingredient_Purchases) ? '−' : '') + money(m.Ingredient_Purchases) + '</b></div>' +
     '<div class="outbox" onclick="showMarketingDetail()"><div class="fin-lab">' + ic('megaphone') + 'การตลาด</div><b>' + (mk === null ? '…' : (mk ? '−' : '') + money(mk)) + '</b></div>' +
     '</div></div>';
@@ -1574,45 +1732,184 @@ function marketingBlock(m, ex, lab) {
     }).join('') + '</div>' : '') +
     '</div><button class="btn sec" type="button" onclick="formExpense(\'Marketing - Ads\')">' + ic('plus') + ' บันทึกค่าการตลาด</button>';
 }
+var SUM = { tab: 'ov', scope: 'm' };
+var SUM_TABS = [['ov', 'ภาพรวม'], ['mk', 'การตลาด'], ['pr', 'สินค้า'], ['tx', 'ภาษี']];
+function sumTab(t) { SUM.tab = t; render(); window.scrollTo(0, 0); }
+function sumScope(s2) { SUM.scope = s2; render(); }
+function sumSetYm(ym) { CAL.ym = ym; CAL.sel = ym === String(S.today).slice(0, 7) ? S.today : ym + '-01'; SUM.scope = 'm'; closeSheet(); render(); }
+function sumMove(n) { sumSetYm(ymShift(finYm(), n)); }
+function sumHasData(r) { return r && (num(r.Total_Sales) || num(r.Actual_Cash_In) || num(r.Ingredient_Purchases) || num(r.Other_Expenses)); }
+function sumB(n, sign) { n = Number(n) || 0; return (n < 0 ? '−' : sign && n > 0 ? '+' : '') + '฿' + money(Math.abs(n)); }
+function sumChartMonths() {
+  var ms = (S.dash && S.dash.months) || {}, now = thisMonth(), sel = finYm();
+  var keys = Object.keys(ms).filter(function (k) { return k <= now || k === sel || sumHasData(ms[k]); }).sort();
+  var first = 0; while (first < keys.length - 1 && !sumHasData(ms[keys[first]]) && keys[first] !== sel) first++;
+  keys = keys.slice(first);
+  var i = keys.indexOf(sel), st = Math.max(0, keys.length - 4);
+  if (i >= 0 && i < st) st = i;
+  return keys.slice(st, st + 4);
+}
+function sumPickMonth() {
+  var ms = (S.dash && S.dash.months) || {}, sel = finYm();
+  var keys = Object.keys(ms).sort();
+  openSheet('<h2>เลือกเดือน</h2><div class="sm-mgrid">' + keys.map(function (k) {
+    return '<button type="button" class="' + (k === sel ? 'on' : sumHasData(ms[k]) ? '' : 'nd') + '" onclick="sumSetYm(\'' + k + '\')">' + sumShortM(k) + ' ' + String(+k.slice(0, 4) + 543).slice(2) + '</button>';
+  }).join('') + '</div>' + (S.dash.cum ? '<button class="btn sec" type="button" style="margin-top:12px" onclick="closeSheet();SUM.tab=\'ov\';sumScope(\'all\')">ดูตั้งแต่เปิดร้าน</button>' : ''));
+}
+function sumShortM(ym) { return TH_MONTHS[+ym.slice(5, 7) - 1]; }
+function sumProfitChart() {
+  var ms = S.dash.months || {}, keys = sumChartMonths(), sel = SUM.scope === 'all' ? '' : finYm(), H = 96;
+  if (keys.length < 2) return '';
+  var v = keys.map(function (k) { return num(ms[k].Net_Profit); });
+  var mx = Math.max.apply(null, v.concat([0])), mn = Math.min.apply(null, v.concat([0])), tot = (mx - mn) || 1, up = Math.round(H * mx / tot) + (mx > 0 ? 22 : 0), dnH = Math.round(H * -mn / tot) + (mn < 0 ? 22 : 0);
+  return '<div class="sm-c"><h3><span class="em">📈</span>กำไรแต่ละเดือน <small class="muted" style="font-weight:400">(' + keys.length + ' เดือนล่าสุด)</small></h3><div class="sm-bars">' + keys.map(function (k, i) {
+    var x = v[i], bh = Math.max(Math.round(H * Math.abs(x) / tot), 4);
+    return '<div class="col' + (k === sel ? ' on' : '') + '" onclick="sumSetYm(\'' + k + '\')">' +
+      '<div class="up" style="height:' + up + 'px">' + (x >= 0 ? '<em>' + sumB(x) + '</em><i style="height:' + bh + 'px"></i>' : '') + '</div>' +
+      (mn < 0 ? '<div class="dn" style="height:' + dnH + 'px">' + (x < 0 ? '<i style="height:' + bh + 'px"></i><em>' + sumB(x) + '</em>' : '') + '</div>' : '<div class="dn" style="height:0"></div>') +
+      '<span>' + sumShortM(k) + ' ' + (+k.slice(0, 4) + 543) + '</span></div>';
+  }).join('') + '</div></div>';
+}
+function sumOverview() {
+  var cum = SUM.scope === 'all', c = S.dash && S.dash.cum, tx = (S.dash && S.dash.tax) || {};
+  var h = '<div class="sm-seg"><button type="button" class="' + (cum ? '' : 'on') + '" onclick="sumScope(\'m\')">รายเดือน</button>' +
+    (c ? '<button type="button" class="' + (cum ? 'on' : '') + '" onclick="sumScope(\'all\')">ตั้งแต่เปิดร้าน</button>' : '') + '</div>';
+  var r = cum ? c : finMonth();
+  if (!r) return h + '<div class="card"><div class="empty">ยังไม่มีข้อมูล' + esc(finLab()) + 'ในชีท</div></div>' + sumProfitChart();
+  var lab = cum ? 'สะสม' : finLab(), sales = num(r.Total_Sales), np = num(r.Net_Profit), pc = profitCls(np), tip = num(r.Tips);
+  var owed = cum ? num(tx['Outstanding balance, all open orders']) : finOwed();
+  h += '<div class="sm-hero2"><span class="hrt" style="right:128px;top:16px">♥</span><span class="hrt" style="right:10px;bottom:70px;font-size:11px">♥</span>' +
+    '<div class="lab">กำไรสุทธิ' + esc(lab) + '</div>' +
+    '<div class="big"><b class="' + pc + '">' + sumB(np) + '</b><span class="ok-pill ' + pc + '">' + (pc === 'pos' ? ic('check') + 'มีกำไร' : pc === 'neg' ? 'ขาดทุน' : 'เท่าทุน') + '</span></div>' +
+    (sales > 0 ? '<div class="sub">กำไรจากยอดขาย ' + (Math.round(np / sales * 1000) / 10) + '%</div>' : '') +
+    '<span class="sm-chef" aria-hidden="true"></span></div>';
+  h += '<div class="sm-c"><h3><span class="em">👛</span>เงินเข้าและเงินที่ต้องเก็บ</h3>' +
+    '<div class="sm-r' + (cum ? '' : ' link') + '"' + (cum ? '' : ' onclick="showCashDetail()"') + '><span>เงินเข้าจริง' + (cum ? 'สะสม' : '') + '</span><b>' + sumB(r.Actual_Cash_In) + '</b></div>' +
+    '<div class="sm-r link" onclick="ORDER_FILTER=\'owed\';go(\'orders\')"><span>รอเก็บจากลูกค้า' + (cum || finIsNow() ? '<small>ทุกออเดอร์ที่ยังเปิดอยู่</small>' : '') + '</span><b class="warn">' + sumB(owed) + '</b></div></div>';
+  h += '<div class="sm-c"><h3><span class="em">💰</span>กำไรจากการขาย</h3>' +
+    '<div class="sm-r' + (cum ? '' : ' link') + '"' + (cum ? '' : ' onclick="showSalesDetail()"') + '><span>ยอดขาย (ตามวันส่ง)</span><b>' + sumB(sales) + '</b></div>' +
+    (tip ? '<div class="sm-r"><span>ทิปจากลูกค้า</span><b class="pos">' + sumB(tip, 1) + '</b></div>' : '') +
+    '<div class="sm-r"><span>ต้นทุนสินค้าที่ขาย</span><b class="neg">' + sumB(-num(r.Total_Historical_COGS)) + '</b></div>' +
+    '<div class="sm-r' + (cum ? '' : ' link') + '"' + (cum ? '' : ' onclick="sumExpSheet()"') + '><span>ค่าใช้จ่ายอื่น<small>รวมการตลาด ค่าส่ง ฯลฯ</small></span><b class="neg">' + sumB(-num(r.Other_Expenses)) + '</b></div>' +
+    '<div class="sm-net' + (np < 0 ? ' neg' : '') + '"><span>กำไรสุทธิ</span><b>' + sumB(np) + '</b></div></div>';
+  h += '<div class="sm-strip"' + (cum ? '' : ' onclick="showPurchaseDetail()"') + '><span class="em">📦</span>ค่าวัตถุดิบที่ซื้อ' + (cum ? 'สะสม' : '') + '<b>' + sumB(r.Ingredient_Purchases) + '</b><small>ไม่หักซ้ำในกำไร</small></div>';
+  return h + sumProfitChart();
+}
+var MK_COL = { 'Marketing - Ads': '#4A9FE8', 'Marketing - Giveaway': '#EE8FB8', 'Marketing - Freebie': '#3FAE6A', 'Marketing - Promotion': '#F4A63C', disc: '#9B6ADB' };
+var MK_EM = { 'Marketing - Ads': '📣', 'Marketing - Giveaway': '🍪', 'Marketing - Freebie': '🎁', 'Marketing - Promotion': '🏷️' };
+function sumMarketing() {
+  var m = finMonth(), fd = finData();
+  if (!m) return '<div class="card"><div class="empty">ยังไม่มีข้อมูล' + esc(finLab()) + 'ในชีท</div></div>';
+  if (!fd) { calEvents(finYm()); return '<div class="card"><div class="empty">กำลังโหลดรายการ' + esc(finLab()) + '...</div></div>'; }
+  var t = marketingTotals(m, fd.expenses), sales = num(m.Total_Sales), by = {};
+  MKT_CATS.forEach(function (c) { by[c] = 0; }); t.list.forEach(function (e) { by[e.category] += e.amount; });
+  var rows = MKT_CATS.map(function (c) { return [EXP_CAT_TH[c].replace('การตลาด: ', ''), by[c], MK_COL[c]]; }).concat([['ส่วนลดในออเดอร์', t.disc, MK_COL.disc]]);
+  var acc = 0, stops = t.all > 0 ? rows.filter(function (x) { return x[1] > 0; }).map(function (x) { var a = acc; acc += x[1] / t.all * 360; return x[2] + ' ' + a + 'deg ' + acc + 'deg'; }).join(', ') : '#EADDCF 0deg 360deg';
+  var h = '<div class="sm-c"><h3><span class="em">📣</span>งบการตลาด' + esc(finLab()) + '</h3><div class="sm-donut">' +
+    '<div class="ring" style="background:conic-gradient(' + stops + ')"><div class="hole"><b>' + (sales > 0 ? (t.all / (sales + t.disc) * 100).toFixed(1) + '%' : '–') + '</b><small>ของยอดขาย<br>ก่อนหักส่วนลด</small></div></div>' +
+    '<div class="leg">' + rows.map(function (x) { return '<div><i style="background:' + x[2] + '"></i><span>' + esc(x[0]) + '</span><b>' + sumB(x[1]) + '</b></div>'; }).join('') + '</div></div>' +
+    '<div class="sm-tot"><span>รวมงบการตลาด</span><b>' + sumB(t.all) + '</b></div></div>';
+  var list = t.list.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  h += '<div class="sm-c"><h3><span class="em">🧾</span>รายการล่าสุด' + (list.length ? '<a onclick="showMarketingDetail()">ดูทั้งหมด ' + list.length + ' ›</a>' : '') + '</h3>' +
+    (list.length ? list.slice(0, 3).map(function (e) {
+      return '<div class="sm-li"><span class="th">' + (MK_EM[e.category] || '📣') + '</span><div class="grow">' + esc(EXP_CAT_TH[e.category] || e.category) + ' ' + sumB(e.amount) +
+        '<small>' + thDate(e.date) + (e.description ? ' ' + esc(e.description) : '') + (e.note ? ' · ' + esc(e.note) : '') + '</small></div>' +
+        (e.receipt ? '<a class="sm-rc" href="' + esc(e.receipt) + '" target="_blank" rel="noopener">รูป</a>' : '') + '</div>';
+    }).join('') : '<div class="empty">ยังไม่มีค่าการตลาด' + esc(finLab()) + '</div>') + '</div>';
+  return h + '<button class="btn" type="button" onclick="formExpense(\'Marketing - Ads\')">' + ic('plus') + ' บันทึกค่าการตลาด</button>';
+}
+function sumExpSheet() {
+  var fd = finData(); if (!fd) { calEvents(finYm()); return finWait(); }
+  var list = (fd.expenses || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }), by = {};
+  list.forEach(function (e) { by[e.category] = (by[e.category] || 0) + e.amount; });
+  var total = list.reduce(function (a, e) { return a + e.amount; }, 0);
+  openSheet('<h2>ค่าใช้จ่ายอื่น' + esc(finLab()) + '</h2><div class="card">' + (list.length ? Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }).map(function (c) {
+      return '<div class="row list-item"><span>' + esc(EXP_CAT_TH[c] || c) + '</span><b>' + money(by[c]) + ' ฿</b></div>';
+    }).join('') + '<div class="row list-item"><b>รวม</b><b>' + money(total) + ' ฿</b></div>' : '<div class="empty">ยังไม่มีค่าใช้จ่าย</div>') + '</div>' +
+    (list.length ? '<div class="card">' + list.map(function (e) {
+      return '<div class="list-item"><div class="row"><span>' + esc(EXP_CAT_TH[e.category] || e.category) + '</span><b>' + money(e.amount) + ' ฿</b></div>' +
+        '<div class="row muted"><span>' + thDate(e.date) + (e.description ? ' · ' + esc(e.description) : '') + (e.note ? ' · ' + esc(e.note) : '') + '</span>' +
+        (e.receipt ? '<a href="' + esc(e.receipt) + '" target="_blank" rel="noopener">รูป</a>' : '') + '</div></div>';
+    }).join('') + '</div>' : '') +
+    '<div class="sm-note">ส่วนลดในออเดอร์ไม่อยู่ในนี้ เพราะหักจากยอดขายไปแล้ว</div>' +
+    '<button class="btn sec" type="button" style="margin-top:10px" onclick="formExpense()">' + ic('plus') + ' บันทึกค่าใช้จ่าย</button>');
+}
+function sumSold() {
+  var ym = finYm(), sold = {};
+  (S.orders || []).forEach(function (o) {
+    if (String(o.delivery).slice(0, 7) !== ym || NOT_SALES.indexOf(o.status) !== -1) return;
+    (o.items || []).forEach(function (it) { var x = sold[it.productId] = sold[it.productId] || { q: 0, v: 0 }; x.q += num(it.qty); x.v += num(it.lineTotal); });
+  });
+  return sold;
+}
+function sumProdEm(p) { return /cake/i.test(p.category || '') ? '🎂' : '🍪'; }
+function sumProducts() {
+  var sold = sumSold();
+  var top = S.products.filter(function (p) { return sold[p.id]; }).sort(function (a, b) { return sold[b.id].v - sold[a.id].v; });
+  var mx = top.length ? sold[top[0].id].v : 1;
+  var h = '<div class="sm-c"><h3><span class="em">🏆</span>สินค้าขายดี' + esc(finLab()) + '</h3>' + (top.length ? top.slice(0, 5).map(function (p, i) {
+    var x = sold[p.id];
+    return '<div class="sm-li"><span class="rk' + (i < 3 ? ' r' + (i + 1) : '') + '">' + (i + 1) + '</span><span class="th">' + sumProdEm(p) + '</span>' +
+      '<div class="grow">' + esc(p.name) + '<small>ขายได้ ' + money(x.q) + ' ชิ้น</small><div class="bar"><i style="width:' + Math.max(4, x.v / mx * 100) + '%"></i></div></div>' +
+      '<span class="val">' + sumB(x.v) + '</span></div>';
+  }).join('') : '<div class="empty">ยังไม่มียอดขาย' + esc(finLab()) + '</div>') + '</div>';
+  return h + '<button class="btn sm-soft" type="button" onclick="sumProdSheet()">ดูต้นทุนและกำไรต่อสินค้า ›</button>';
+}
+function sumProdSheet() {
+  var sold = sumSold();
+  var prods = S.products.filter(function (p) { return p.active; }).sort(function (a, b) { return b.margin - a.margin; });
+  openSheet('<h2>ต้นทุนและกำไรต่อสินค้า</h2><div class="card">' + (prods.length ? prods.map(function (p) {
+    var lo = p.margin < 0.4, pc = Math.round(p.margin * 100), x = sold[p.id];
+    return '<div class="sm-prod"><div class="t"><b>' + sumProdEm(p) + ' ' + esc(p.name) + '</b><span class="mg' + (lo ? ' lo' : '') + '">กำไร ' + pc + '%</span></div>' +
+      '<div class="d">ราคา ' + money(p.price) + ' · ต้นทุน ' + money(p.cost) + ' · กำไร/ชิ้น ' + money(p.price - p.cost) + ' ฿' + (x ? ' · ขาย' + esc(finLab()) + ' ' + money(x.q) + ' ชิ้น' : '') + '</div>' +
+      '<div class="track' + (lo ? ' lo' : '') + '"><i style="width:' + Math.max(0, Math.min(100, pc)) + '%"></i></div></div>';
+  }).join('') : '<div class="empty">ยังไม่มีสินค้า</div>') + '<div class="sm-note">กำไร % = (ราคา − ต้นทุนปัจจุบัน) ÷ ราคา · ต่ำกว่า 40% แสดงสีเหลือง</div></div>');
+}
+function sumTaxVals() {
+  var tx = (S.dash && S.dash.tax) || {};
+  var tv = function (pre) { var k = Object.keys(tx).filter(function (k2) { return k2.indexOf(pre) === 0; })[0]; return k ? tx[k] : 0; };
+  return { yr: num(tx['Tax year']), h1: num(tv('Cash income, Jan')), fy: num(tv('Cash income, full')), th: num(tv('VAT registration')), share: num(tv('Share of VAT')),
+    dep: num(tv('Orders waiting')), low: num(tv('Ingredients LOW')) };
+}
+function sumTax() {
+  var m0 = finMonth(), m = m0 || {}, v = sumTaxVals(), flat = num(m.Tax_Expense_Flat_60), bill = num(m.Tax_Expense_Actual_Bills);
+  var h = '<div class="sm-c"><h3><span class="em">🧮</span>ภาษี <small class="muted" style="font-weight:400">(ช่วยคำนวณเบื้องต้น)</small></h3>' +
+    (m0 ? '' : '<div class="sm-note" style="margin:0 0 6px">ยังไม่มีข้อมูล' + esc(finLab()) + 'ในชีท</div>') +
+    '<div class="sm-r"><span>หักเหมา 60% ของเงินเข้า</span><b>' + sumB(flat) + '</b></div>' +
+    '<div class="sm-r"><span>หักตามบิลจริง</span><b>' + sumB(bill) + '</b></div>' +
+    (flat || bill ? '<div class="sm-tip"><span class="em">💡</span><span>วิธีที่หักได้มากกว่า : <b>' + (bill >= flat ? 'ใช้ใบเสร็จจริง' : 'หักเหมา 60%') + '</b></span></div>' : '') +
+    '<div class="sm-sub">ข้อมูลประกอบอื่น ๆ' + (v.yr ? ' <small class="muted" style="font-weight:400">· ปีภาษี ' + (v.yr + 543) + '</small>' : '') + '</div>' +
+    '<div class="sm-r s"><span>เงินได้ ม.ค.–มิ.ย. (ภ.ง.ด.94)</span><b>' + money(v.h1) + '</b></div>' +
+    '<div class="sm-r s"><span>เงินได้ทั้งปี (ภ.ง.ด.90)</span><b>' + money(v.fy) + '</b></div>' +
+    '<div class="sm-r s"><span>เกณฑ์รายได้สำหรับจด VAT</span><b>' + money(v.th) + '</b></div>' +
+    '<div class="sm-r s"><span>ใช้ไปแล้ว</span><b>' + (v.share * 100).toFixed(1) + '%</b></div>' +
+    '<div class="sm-r s"><span>ออเดอร์รอมัดจำ</span><b>' + v.dep + ' รายการ</b></div>' +
+    '<div class="sm-r s"><span>วัตถุดิบใกล้หมด</span><b>' + v.low + ' รายการ</b></div>' +
+    '<div class="sm-note">เป็นตัวช่วยคำนวณเบื้องต้นเท่านั้น ควรตรวจกับสรรพากรหรือนักบัญชี</div></div>';
+  return h + '<button class="btn sm-soft" type="button" onclick="sumTaxSheet()">ดูรายละเอียดทั้งหมด ›</button>';
+}
+function sumTaxSheet() {
+  var m = finMonth() || {}, v = sumTaxVals();
+  openSheet('<h2>ภาษี' + (v.yr ? ' ปี ' + (v.yr + 543) : '') + '</h2><div class="card">' +
+    '<div class="sm-kv"><span>หักเหมา 60% ของเงินเข้า' + esc(finLab()) + '<small>ไม่ต้องใช้ใบเสร็จ</small></span><b>' + money(m.Tax_Expense_Flat_60) + ' ฿</b></div>' +
+    '<div class="sm-kv"><span>หักตามบิลจริง' + esc(finLab()) + '<small>ต้องเก็บใบเสร็จ / บิลที่ติ๊ก "ใช้หักภาษี"</small></span><b>' + money(m.Tax_Expense_Actual_Bills) + ' ฿</b></div>' +
+    '<div class="sm-kv"><span>เงินได้ครึ่งปีแรก<small>ยื่น ภ.ง.ด.94 ภายในก.ย.</small></span><b>' + money(v.h1) + ' ฿</b></div>' +
+    '<div class="sm-kv"><span>เงินได้ทั้งปี<small>ยื่น ภ.ง.ด.90 ภายในมี.ค. ปีถัดไป</small></span><b>' + money(v.fy) + ' ฿</b></div></div>' +
+    '<div class="card"><b>เกณฑ์ต้องจด VAT</b><div class="sm-vat"><i style="width:' + Math.min(100, v.share * 100) + '%"></i></div>' +
+    '<div class="row muted" style="font-size:13px"><span>ใช้ไปแล้ว ' + (v.share * 100).toFixed(1) + '%</span><span>' + money(v.th) + ' ฿/ปี</span></div>' +
+    '<div class="sm-note">ถ้าเงินได้ทั้งปีเกินเกณฑ์ ต้องจดทะเบียนภาษีมูลค่าเพิ่ม</div></div>' +
+    '<div class="sm-note" style="text-align:center">เป็นตัวช่วยคำนวณเบื้องต้นเท่านั้น ควรตรวจกับสรรพากรหรือนักบัญชี</div>');
+}
 function viewSummary() {
-  var m = (S.dash && S.dash.month) || {}, tx = (S.dash && S.dash.tax) || {};
-  var r = function (l, v, cls) { return '<div class="row list-item"><span>' + l + '</span><b class="' + (cls || '') + '">' + money(v) + ' ฿</b></div>'; };
-  var pr = function (l, v) { return '<div class="pf-row"><span>' + l + ' ' + profitBadge(v) + '</span><b class="pf-v ' + profitCls(v) + '">' + profitTxt(v) + ' ฿</b></div>'; };
-  var ro = function (l, v, note) { return '<div class="row list-item"><span>' + l + (note ? ' <small class="muted">' + note + '</small>' : '') + '</span><b class="bad">' + (num(v) ? '−' : '') + money(v) + ' ฿</b></div>'; };
-  var h = '<h2>เดือนนี้ ' + esc(thYm(m.Month) || m.Month || '') + '</h2><div class="card">' +
-    r('ยอดขาย (ตามวันส่ง)', m.Total_Sales) + r('เงินเข้าจริง', m.Actual_Cash_In) + r('ยอดค้างเก็บของเดือนนี้', m.Pending_Balance_30, 'warn') +
-    (num(m.Tips) > 0 ? r('ทิปจากลูกค้า (บวกในกำไร)', m.Tips, 'ok') : '') +
-    ro('ต้นทุนสินค้าที่ขาย (COGS)', m.Total_Historical_COGS) + ro('ค่าใช้จ่ายอื่น (รวมการตลาด)', m.Other_Expenses) +
-    pr('กำไรสุทธิ', m.Net_Profit) +
-    '<div class="row list-item"><span class="muted">ค่าวัตถุดิบที่ซื้อ <small>(เงินที่จ่ายซื้อของเข้า ไม่หักซ้ำในกำไร)</small></span><b class="muted">' + money(m.Ingredient_Purchases) + ' ฿</b></div></div>';
-  var c = S.dash && S.dash.cum;
-  if (c) {
-    var pct = num(c.Total_Sales) > 0 ? Math.round(num(c.Net_Profit) / num(c.Total_Sales) * 100) : 0, loss = num(c.Net_Profit) < 0;
-    pct = num(c.Total_Sales) > 0 ? Math.round(num(c.Net_Profit) / num(c.Total_Sales) * 1000) / 10 : 0;
-    h += '<h2>สะสมตั้งแต่เปิดร้าน</h2><div class="muted" style="margin:-4px 0 8px">' + esc(thYm(c.from)) + (c.to !== c.from ? ' – ' + esc(thYm(c.to)) : '') + ' · ' + c.months + ' เดือน</div>' +
-      '<div class="card cumh" style="cursor:default">' +
-      '<div class="sgrp">ผลประกอบการ</div>' +
-      '<div class="big"><b class="pf-v ' + profitCls(c.Net_Profit) + '">' + profitTxt(c.Net_Profit) + ' ฿</b>' + profitBadge(c.Net_Profit) + '</div>' +
-      '<div class="big-l">กำไรสุทธิสะสม · ' + (num(c.Total_Sales) > 0 ? 'กำไรต่อยอดขาย <b class="pf-v ' + profitCls(c.Net_Profit) + '">' + pct + '%</b>' : '') + '</div></div>' +
-      '<div class="card"><div class="sgrp">รายได้</div>' +
-      r('ยอดขายสะสม', c.Total_Sales) + r('เงินเข้าจริงสะสม', c.Actual_Cash_In) + (num(c.Tips) > 0 ? r('ทิปสะสม', c.Tips, 'ok') : '') +
-      '<div class="sgrp" style="margin-top:14px">ต้นทุนและค่าใช้จ่าย</div>' +
-      ro('ต้นทุนสินค้าที่ขายสะสม (COGS)', c.Total_Historical_COGS) + ro('ค่าใช้จ่ายอื่นสะสม (รวมการตลาด)', c.Other_Expenses) +
-      '<div class="row list-item"><span class="muted">ค่าวัตถุดิบที่ซื้อสะสม <small>(ไม่หักซ้ำในกำไร)</small></span><b class="muted">' + money(c.Ingredient_Purchases) + ' ฿</b></div></div>';
-  }
-  h += marketingBlock(m);
-  h += '<h2>ภาษี (ช่วยคำนวณเบื้องต้น)</h2><div class="card">' +
-    r('หักเหมา 60% ของเงินเข้า', m.Tax_Expense_Flat_60) + r('หักตามบิลจริง', m.Tax_Expense_Actual_Bills) +
-    '<div class="row list-item"><span>วิธีที่หักได้มากกว่า</span><b>' + esc(m.Larger_Deduction || '-') + '</b></div>' +
-    Object.keys(tx).filter(function (k) { return k !== 'Tax year'; }).map(function (k) {
-      var v = tx[k]; var isPct = k.indexOf('Share') === 0, isCount = k.indexOf('Ingredients') === 0 || k.indexOf('Orders') === 0;
-      return '<div class="row list-item"><span class="muted">' + esc(k) + '</span><b>' + (isPct ? (Number(v) * 100).toFixed(1) + '%' : isCount ? esc(v) : money(v) + ' ฿') + '</b></div>';
-    }).join('') + '<div class="muted">ปีภาษี ' + esc(tx['Tax year'] || '') + ' · เป็นตัวช่วยเท่านั้น ควรตรวจกับสรรพากรหรือนักบัญชี</div></div>';
-  var prods = S.products.filter(function (p) { return p.active; });
-  h += '<h2>ต้นทุนและกำไรต่อสินค้า</h2><div class="card">' + (prods.length ? '<table class="mini"><tr><th>สินค้า</th><th class="n">ราคา</th><th class="n">ต้นทุน</th><th class="n">มาร์จิ้น</th></tr>' +
-    prods.map(function (p) { return '<tr><td>' + esc(p.name) + '</td><td class="n">' + money(p.price) + '</td><td class="n">' + money(p.cost) + '</td><td class="n ' + (p.margin < 0.4 ? 'warn' : '') + '">' + (p.margin * 100).toFixed(0) + '%</td></tr>'; }).join('') + '</table>'
-    : '<div class="empty">ยังไม่มีสินค้า</div>') + '</div>';
-  h += '<button class="btn sec" type="button" onclick="formExpense()">' + ic('plus') + ' บันทึกค่าใช้จ่าย</button>';
+  var cum = SUM.tab === 'ov' && SUM.scope === 'all', c = S.dash && S.dash.cum, ym = finYm();
+  var h = '<div class="sm-top"><div><h1>สรุปร้าน</h1><div class="muted">เลือกช่วงเวลาที่ต้องการดู</div></div>' +
+    '<button class="sm-calbtn" type="button" onclick="sumPickMonth()" aria-label="เลือกเดือน">' + ic('calendar') + '</button></div>';
+  h += cum && c ? '<div class="sm-mpill"><span class="m" onclick="sumPickMonth()">' + ic('calendar') + 'ตั้งแต่เปิดร้าน <small>' + esc(thYm(c.from)) + (c.to !== c.from ? ' – ' + esc(thYm(c.to)) : '') + '</small></span></div>'
+    : '<div class="sm-mpill"><button type="button" onclick="sumMove(-1)" aria-label="เดือนก่อน">' + ic('left') + '</button>' +
+      '<span class="m" onclick="sumPickMonth()">' + ic('calendar') + TH_MONTHS_FULL[+ym.slice(5, 7) - 1] + ' ' + (+ym.slice(0, 4) + 543) + '</span>' +
+      '<button type="button" onclick="sumMove(1)" aria-label="เดือนถัดไป">' + ic('right') + '</button></div>';
+  h += '<div class="sm-pills">' + SUM_TABS.map(function (t) { return '<button type="button" class="' + (SUM.tab === t[0] ? 'on' : '') + '" onclick="sumTab(\'' + t[0] + '\')">' + t[1] + '</button>'; }).join('') + '</div>';
+  h += { ov: sumOverview, mk: sumMarketing, pr: sumProducts, tx: sumTax }[SUM.tab]();
   if (S.pwaUrl && !window.IS_PWA) {   // old (Google link) app only: one-time key handoff to the installable app
     h += '<a id="pwaLink" class="btn sec" target="_blank" rel="noopener" style="display:none;text-decoration:none;margin-top:28px">' + ic('plus') + ' เชื่อม / ติดตั้งแอปแบบเต็มจอ</a>' +
       '<div class="muted" style="text-align:center;font-size:12px;margin-top:6px">ใช้ครั้งเดียวต่อมือถือ 1 เครื่อง</div>';
