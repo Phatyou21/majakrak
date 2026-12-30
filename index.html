@@ -1283,7 +1283,7 @@ function viewHome() {
       '<div>กำไรต่อยอดขาย<b class="pf-v ' + profitCls(cu.Net_Profit) + '">' + cpct + '%</b></div></div></div>';
   }
   h += '<div style="height:10px"></div>' + (low.length ? '<div class="card low"><div class="low-head">' + ic('alert') + 'วัตถุดิบใกล้หมด ' + low.length + ' รายการ</div>' + low.map(function (i) {
-    var buy = i.free < 0 ? Math.ceil(-i.free) : Math.max(Math.ceil(i.reorder - i.onHand), 0);
+    var buy = i.free < 0 ? Math.ceil(-i.free) : Math.max(Math.ceil(i.reorder - (i.pool ? i.free : i.onHand)), 0);
     return '<div class="low-row"><b>' + esc(i.name) + '</b>' + stockBadge(i.free < 0 ? 'SHORT' : i.status) +
       '<div class="muted">เหลือ ' + money(i.onHand) + ' ' + esc(i.unit) + (buy ? ' · <span class="warn">ซื้อเพิ่ม ' + money(buy) + ' ' + esc(i.unit) + '</span>' : '') +
       (i.free < 0 ? ' · ออเดอร์ต้องใช้ ' + money(i.reserved) : '') + '</div></div>';
@@ -1613,7 +1613,7 @@ function stkBuyList() {
   return S.ingredients.map(function (i) {
     var st = stkState(i);
     if (st === 'ok') return null;
-    var gap = Math.max(0, -i.free), want = stkNice(Math.max(gap, i.reorder + i.reserved - i.onHand), i.unit);
+    var gap = Math.max(0, -i.free), want = stkNice(Math.max(gap, i.reorder - i.free), i.unit);
     return want > 0 ? { i: i, st: st, gap: gap, want: want } : null;
   }).filter(Boolean).sort(function (a, b) { return (b.gap > 0) - (a.gap > 0) || a.i.name.localeCompare(b.i.name); });
 }
