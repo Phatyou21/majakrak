@@ -170,7 +170,23 @@
   .st-bar > div { max-width: 612px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px; }
   .st-bar button { font: inherit; font-size: 15.5px; font-weight: 700; height: 52px; border-radius: 14px; border: 1px solid var(--brown); display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow); }
   .st-bar .pri { background: var(--brown); color: #fff; } .st-bar .sec { background: #fff; color: var(--brown); border-color: var(--line); }
-  .st-pad { height: 84px; }
+  .st-pad { height: 16px; }
+  .st-head .acts { display: flex; gap: 6px; }
+  .st-head .acts button { font: inherit; font-size: 14px; font-weight: 700; height: 38px; padding: 0 12px; border-radius: 999px; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .st-head .acts .icon { width: 17px; height: 17px; }
+  .st-head .acts .pri { background: var(--brown); color: #fff; border: 1px solid var(--brown); }
+  .st-head .acts .sec { background: #fff; color: var(--brown); border: 1px solid var(--line); }
+  .sb-row2 { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EDD9C2; }
+  .sb-names { flex: 1; min-width: 0; font-size: 13.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+  .st-qrow { display: flex; gap: 8px; margin-bottom: 4px; position: relative; }
+  .st-qrow .st-q { flex: 1; margin: 0; }
+  .st-qrow .fbtn { flex: none; }
+  .st-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 8; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgba(60,35,20,.16); padding: 6px; min-width: 170px; }
+  .st-menu button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; font: inherit; font-size: 15px; background: none; border: 0; border-radius: 10px; padding: 10px 12px; color: var(--text); cursor: pointer; }
+  .st-menu button.on { background: #F5EDE4; font-weight: 700; color: var(--brown); }
+  .st-menu small { color: var(--muted); font-size: 12.5px; }
+  .st-fnote { font-size: 13px; color: var(--muted); margin: 6px 4px 0; }
+  .st-fnote a { color: var(--brown); font-weight: 600; margin-left: 6px; cursor: pointer; }
   .sd-top { display: flex; align-items: center; gap: 10px; margin: 6px 44px 2px 0; } .sd-top h2 { margin: 0 !important; font-size: 21px; }
   .sd-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 12px 0; }
   .sd-stats div { background: var(--soft); border-radius: 12px; padding: 8px 4px; text-align: center; font-size: 12px; color: var(--muted); }
@@ -1441,6 +1457,8 @@ function stkRow(i) {
   return '<div class="st-row" onclick="stkOpen(\'' + esc(i.id) + '\')"><div class="grow"><div class="nm"><span>' + esc(i.name) + '</span></div>' + sub.join('') + '</div>' +
     '<div class="q"><b>' + money(i.onHand) + '<u>' + esc(i.unit) + '</u></b>' + stkBadge(i) + '</div>' + ic('right') + '</div>';
 }
+var STK_RANK = { short: 0, out: 1, low: 2, ok: 3 };
+function stkRank(i) { var r = STK_RANK[stkState(i)]; return r === 3 && stkExp(i) ? 2.5 : r; }
 function stkListHtml() {
   var q = STK.q.trim().toLowerCase();
   var list = S.ingredients.filter(function (i) {
@@ -1451,47 +1469,52 @@ function stkListHtml() {
     if (STK.f === 'low') return st === 'low';
     if (STK.f === 'exp') return stkExp(i);
     return true;
-  }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+  }).sort(function (a, b) { return stkRank(a) - stkRank(b) || a.name.localeCompare(b.name); });
   if (!list.length) return '<div class="card"><div class="empty">' + (q ? 'ไม่พบ "' + esc(STK.q) + '"' : 'ไม่มีรายการ') + '</div></div>';
-  if (STK.f !== 'all' || q) return '<div class="st-list">' + list.map(stkRow).join('') + '</div>';
-  var G = [['ต้องซื้อด่วน', 'var(--bad)', function (i) { var s2 = stkState(i); return s2 === 'short' || s2 === 'out'; }],
-    ['ใกล้หมด', '#D69E2E', function (i) { return stkState(i) === 'low'; }],
-    ['ใกล้หมดอายุ', 'var(--out)', stkExp],
-    ['พอใช้', 'var(--ok)', function () { return true; }]], used = {}, h = '';
-  G.forEach(function (g, gi) {
-    var rows = list.filter(function (i) { if (used[i.id] || !g[2](i)) return false; used[i.id] = 1; return true; });
+  var G = [['วัตถุดิบ', function (i) { return i.category === 'Ingredient'; }], ['แพ็กเกจ', function (i) { return i.category === 'Packaging'; }], ['อื่น ๆ', function () { return true; }]], used = {}, h = '';
+  G.forEach(function (g) {
+    var rows = list.filter(function (i) { if (used[i.id] || !g[1](i)) return false; used[i.id] = 1; return true; });
     if (!rows.length) return;
-    h += '<div class="st-grp"><h3><i style="background:' + g[1] + '"></i>' + g[0] + '</h3><span>' + rows.length + ' รายการ</span></div>' +
+    h += '<div class="st-grp"><h3>' + g[0] + '</h3><span>' + rows.length + ' รายการ</span></div>' +
       '<div class="st-list">' + rows.map(stkRow).join('') + '</div>';
   });
   return h;
 }
 function viewStock() {
-  var all = S.ingredients, z = function (n) { return n ? '' : ' z'; };
+  var all = S.ingredients;
   var nNeed = all.filter(function (i) { var st = stkState(i); return st === 'short' || st === 'out'; }).length;
   var nLow = all.filter(function (i) { return stkState(i) === 'low'; }).length, nExp = all.filter(stkExp).length;
-  var h = '<div class="st-head"><div><h2>สต็อก</h2><div class="muted">วัตถุดิบ + แพ็กเกจ ' + all.length + ' รายการ</div></div></div>';
-  if (!all.length) return h + '<div class="card"><div class="empty">ยังไม่มีวัตถุดิบ เพิ่มได้ตอนบันทึกซื้อของเข้า</div></div>' + stkBar();
+  var h = '<div class="st-head"><h2>สต็อก</h2><div class="acts">' +
+    '<button type="button" class="pri" onclick="formStockIn()">' + ic('plus') + 'ซื้อเข้า</button>' +
+    '<button type="button" class="sec" onclick="formAdjust()">' + ic('scale') + 'นับสต็อก</button></div></div>';
+  if (!all.length) return h + '<div class="card"><div class="empty">ยังไม่มีวัตถุดิบ เพิ่มได้ตอนบันทึกซื้อของเข้า</div></div>';
+  var box = function (f, cls, n, lab) {
+    return '<button type="button" class="' + cls + (n || f === 'all' ? '' : ' z') + (STK.f === f ? ' on' : '') + '" onclick="stkF(\'' + f + '\')"><b>' + n + '</b>' + lab + '</button>';
+  };
+  h += '<div class="st-sum">' + box('all', 'al', all.length, 'ทั้งหมด') + box('need', 'sh', nNeed, 'ไม่พอ / หมด') + box('low', 'lo', nLow, 'ใกล้หมด') + box('exp', 'ex', nExp, 'ใกล้หมดอายุ') + '</div>';
   var bl = stkBuyList();
   h += bl.length ? '<div class="st-buy2"><div class="sb-top" onclick="stkBuySheet()"><span class="sb-ic">' + ic('cart') + '</span>' +
-      '<div class="grow"><div class="sb-t">รายการต้องซื้อ <span class="sb-n">' + bl.length + ' รายการ</span></div><small>ต้องซื้อเพิ่มก่อนผลิตออเดอร์ที่ล็อกคิว</small></div>' + ic('right') + '</div>' +
-      '<div class="sb-row"><div class="sb-items" style="grid-template-columns:repeat(' + Math.min(bl.length, 3) + ',minmax(0,1fr))" onclick="stkBuySheet()">' + bl.slice(0, 3).map(function (x) {
-        return '<div><span>' + esc(x.i.name) + '</span><b>' + money(x.want) + ' ' + esc(x.i.unit) + '</b></div>';
-      }).join('') + '</div><button type="button" class="sb-copy" onclick="stkCopy()">' + ic('copy') + 'คัดลอก</button></div>' +
-      (bl.length > 3 ? '<div class="sb-more" onclick="stkBuySheet()">และอีก ' + (bl.length - 3) + ' รายการ ›</div>' : '') + '</div>'
+      '<div class="grow"><div class="sb-t">รายการที่ต้องซื้อ <span class="sb-n">' + bl.length + ' รายการ</span></div><small>ต้องซื้อเพิ่มก่อนผลิตออเดอร์ที่ล็อกคิว</small></div>' + ic('right') + '</div>' +
+      '<div class="sb-row2"><div class="sb-names" onclick="stkBuySheet()">' + bl.map(function (x) { return esc(x.i.name) + ' ' + money(x.want) + ' ' + esc(x.i.unit); }).join(' · ') + '</div>' +
+      '<button type="button" class="sb-copy" onclick="stkCopy()">' + ic('copy') + 'คัดลอก</button></div></div>'
     : '<div class="st-buy2 okk"><div class="sb-top"><span class="sb-ic">' + ic('check') + '</span><div class="grow"><div class="sb-t">ยังไม่มีของต้องซื้อ</div><small>วัตถุดิบพอสำหรับออเดอร์ที่ล็อกคิว</small></div></div></div>';
-  var cnt = function (n, c) { return n ? ' <span class="cn ' + c + '">' + n + '</span>' : ''; };
-  var chip = function (on2, lab, fn) { return '<button type="button" class="chip' + (on2 ? ' on' : '') + '" onclick="' + fn + '">' + lab + '</button>'; };
-  h += '<div class="st-q">' + ic('search') + '<input id="stQ" type="search" placeholder="ค้นหาวัตถุดิบ / แพ็กเกจ" value="' + esc(STK.q) + '" oninput="stkQ(this.value)"></div>' +
-    '<div class="st-chips">' + chip(STK.f === 'all', 'ทั้งหมด', "stkF('all')") + chip(STK.f === 'need', 'ไม่พอ / หมด' + cnt(nNeed, 'r'), "stkF('need')") + chip(STK.f === 'low', 'ใกล้หมด' + cnt(nLow, 'w'), "stkF('low')") +
-    chip(STK.f === 'exp', 'ใกล้หมดอายุ' + cnt(nExp, 'e'), "stkF('exp')") + '<span class="sep"></span>' +
-    chip(STK.cat === 'Ingredient', 'วัตถุดิบ', "stkCat(STK.cat==='Ingredient'?'all':'Ingredient')") + chip(STK.cat === 'Packaging', 'แพ็กเกจ', "stkCat(STK.cat==='Packaging'?'all':'Packaging')") + '</div>';
-  h += '<div id="stList">' + stkListHtml() + '</div><div class="st-pad"></div>' + stkBar();
+  var catLab = { Ingredient: 'วัตถุดิบ', Packaging: 'แพ็กเกจ' }[STK.cat];
+  h += '<div class="st-qrow"><div class="st-q">' + ic('search') + '<input id="stQ" type="search" placeholder="ค้นหา" value="' + esc(STK.q) + '" oninput="stkQ(this.value)"></div>' +
+    '<button type="button" class="fbtn' + (catLab ? ' on' : '') + '" onclick="stkMenu(event)">' + ic('filter') + (catLab || 'ตัวกรอง') + '</button>' +
+    '<div id="stMenu"></div></div>';
+  var fl = { need: 'ไม่พอ / หมด', low: 'ใกล้หมด', exp: 'ใกล้หมดอายุ' }[STK.f];
+  if (fl || catLab) h += '<div class="st-fnote">กำลังกรอง: ' + [fl, catLab].filter(Boolean).join(' · ') + '<a onclick="STK.f=\'all\';STK.cat=\'all\';render()">ล้าง</a></div>';
+  h += '<div id="stList">' + stkListHtml() + '</div><div class="st-pad"></div>';
   return h;
 }
-function stkBar() {
-  return '<div class="st-bar"><div><button type="button" class="pri" onclick="formStockIn()">' + ic('plus') + 'ซื้อของเข้า</button>' +
-    '<button type="button" class="sec" onclick="formAdjust()">' + ic('scale') + 'นับ / ปรับสต็อก</button></div></div>';
+function stkMenu(ev) {
+  if (ev) ev.stopPropagation();
+  var m = $('stMenu'); if (!m) return;
+  if (m.innerHTML) { m.innerHTML = ''; return; }
+  var n = function (c) { return S.ingredients.filter(function (i) { return c === 'all' || i.category === c; }).length; };
+  var it = function (c, lab) { return '<button type="button" class="' + (STK.cat === c ? 'on' : '') + '" onclick="stkCat(\'' + c + '\')">' + lab + '<small>' + n(c) + '</small></button>'; };
+  m.innerHTML = '<div class="st-menu">' + it('all', 'ทั้งหมด') + it('Ingredient', 'วัตถุดิบ') + it('Packaging', 'แพ็กเกจ') + '</div>';
+  setTimeout(function () { document.addEventListener('click', function off() { if ($('stMenu')) $('stMenu').innerHTML = ''; document.removeEventListener('click', off); }); }, 0);
 }
 /* ---------- ingredient detail ---------- */
 var MV_STYLE = { STOCK_IN: ['cart', 'ซื้อเข้า', '#2F855A', '#E8F5EC'], ORDER: ['cake', 'ใช้ทำออเดอร์', '#3575A7', '#E6F0F8'], WASTE: ['trash', 'ของเสีย / ทิ้ง', '#C53030', '#FDECEC'],
