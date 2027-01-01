@@ -904,6 +904,7 @@ var EXP_HINT = {
 
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function unitP(n) { n = Number(n) || 0; return n.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 4 }); }
 function money(n) { n = Number(n) || 0; return n.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
 function signed(n) { n = Number(n) || 0; return (n < 0 ? '−' : '+') + money(Math.abs(n)); }
 function profitCls(n) { n = Number(n) || 0; return n > 0 ? 'pos' : n < 0 ? 'neg' : 'zero'; }
@@ -1727,7 +1728,9 @@ function stkOpen(id) {
     '<div class="' + (i.free < 0 ? 'r' : '') + '"><b>' + money(i.free) + '</b>ว่างใช้ได้</div><div><b>' + money(i.reorder) + '</b>จุดสั่ง</div></div>' +
     '<div class="muted" style="text-align:right;margin:-6px 2px 6px;font-size:12px">หน่วย: ' + esc(i.unit) + '</div>' +
     (i.pool ? '<div class="sm-note" style="margin:0 2px 8px">ใช้แทนกันได้กับ ' + esc(i.pool.filter(function (x) { return x !== i.id; }).map(function (x) { var o = ingById(x); return o ? o.name : x; }).join(', ')) + ' · "ว่างใช้ได้" นับรวมกัน ตัดสต็อกจากตัวในสูตรก่อน</div>' : '') +
-    '<div class="sd-info"><span>ราคาล่าสุด</span><b>' + money(i.unitCost) + ' ฿/' + esc(i.unit) + '</b></div>' +
+    '<div class="sd-info"><span>ต้นทุนที่ใช้คิด' + (i.stdCost > 0 ? ' (ราคากลาง)' : ' (ราคาซื้อล่าสุด)') + '</span><b>' + unitP(i.unitCost) + ' ฿/' + esc(i.unit) + '</b></div>' +
+    (i.stdCost > 0 && i.lastCost > 0 ? '<div class="sd-info"><span>ซื้อล่าสุดจริง</span><b>' + unitP(i.lastCost) + ' ฿/' + esc(i.unit) + '</b></div>' : '') +
+    (i.stdNote ? '<div class="muted" style="text-align:right;margin:-4px 2px 8px;font-size:12px">' + esc(i.stdNote) + '</div>' : '') +
     (i.expiry ? '<div class="sd-info"><span>หมดอายุ</span><b class="' + (n !== null && n <= 7 ? 'bad' : '') + '">' + thDate(i.expiry) + (n !== null && n >= 0 ? ' (อีก ' + n + ' วัน)' : ' (หมดแล้ว)') + '</b></div>' : '') +
     (st === 'short' ? '<div class="sd-info"><span>ต้องซื้อเพิ่มอย่างน้อย</span><b class="bad">' + money(Math.ceil(-i.free)) + ' ' + esc(i.unit) + '</b></div>' : '') +
     (orders.length ? '<div class="sd-h">จองไว้ให้ออเดอร์</div>' + orders.map(function (o) {
@@ -1816,7 +1819,7 @@ function sumOverview() {
     (c ? '<button type="button" class="' + (cum ? 'on' : '') + '" onclick="sumScope(\'all\')">ตั้งแต่เปิดร้าน</button>' : '') + '</div>';
   var r = cum ? c : finMonth();
   if (!r) return h + '<div class="card"><div class="empty">ยังไม่มีข้อมูล' + esc(finLab()) + 'ในชีท</div></div>' + sumProfitChart();
-  var lab = cum ? 'สะสม' : finLab(), sales = num(r.Total_Sales), np = num(r.Net_Profit), pc = profitCls(np), tip = num(r.Tips);
+  var lab = cum ? 'สะสม' : finLab(), sales = num(r.Total_Sales), np = num(r.Net_Profit), pc = profitCls(np), tip = num(r.Tips), sav = num(r.Promo_Savings);
   var owed = cum ? num(tx['Outstanding balance, all open orders']) : finOwed();
   h += '<div class="sm-hero2"><span class="hrt" style="right:128px;top:16px">♥</span><span class="hrt" style="right:10px;bottom:70px;font-size:11px">♥</span>' +
     '<div class="lab">กำไรสุทธิ' + esc(lab) + '</div>' +
@@ -1831,7 +1834,8 @@ function sumOverview() {
     (tip ? '<div class="sm-r"><span>ทิปจากลูกค้า</span><b class="pos">' + sumB(tip, 1) + '</b></div>' : '') +
     '<div class="sm-r"><span>ต้นทุนสินค้าที่ขาย</span><b class="neg">' + sumB(-num(r.Total_Historical_COGS)) + '</b></div>' +
     '<div class="sm-r' + (cum ? '' : ' link') + '"' + (cum ? '' : ' onclick="sumExpSheet()"') + '><span>ค่าใช้จ่ายอื่น<small>รวมการตลาด ค่าส่ง ฯลฯ</small></span><b class="neg">' + sumB(-num(r.Other_Expenses)) + '</b></div>' +
-    '<div class="sm-net' + (np < 0 ? ' neg' : '') + '"><span>กำไรสุทธิ</span><b>' + sumB(np) + '</b></div></div>';
+    '<div class="sm-net' + (np < 0 ? ' neg' : '') + '"><span>กำไรสุทธิ</span><b>' + sumB(np) + '</b></div>' +
+    (sav ? '<div class="sm-r"><span>' + (sav > 0 ? 'ประหยัดจากโปร' : 'ซื้อแพงกว่าราคากลาง') + '<small>' + (sav > 0 ? 'ซื้อถูกกว่าราคาแม็คโคร เงินเหลือเพิ่มจากกำไร' : 'จ่ายเกินราคาแม็คโคร') + '</small></span><b class="' + (sav > 0 ? 'pos' : 'neg') + '" style="white-space:nowrap">' + sumB(sav, 1) + '</b></div>' : '') + '</div>';
   h += '<div class="sm-strip"' + (cum ? '' : ' onclick="showPurchaseDetail()"') + '>' + smIc('box', 'b') + 'ค่าวัตถุดิบที่ซื้อ' + (cum ? 'สะสม' : '') + '<b>' + sumB(r.Ingredient_Purchases) + '</b><small>ไม่หักซ้ำในกำไร</small></div>';
   return h + sumProfitChart();
 }
